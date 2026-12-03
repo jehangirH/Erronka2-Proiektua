@@ -6,7 +6,7 @@ window.PLAN = {
  "proiektua": "Erronka 2 — Egiturak indartzen",
  "enpresa": "Zubizarreta gailetak",
  "ikastaroa": "Zibersegurtasuneko espezializazio-ikastaroa · UNI Eibar-Ermua",
- "eguneratua": "2026-11-12",
+ "eguneratua": "2026-12-03",
  "iturria": "Zubizarreta_Erronka2_Planifikazioa_v4.xlsx",
  "taldea": ["Jehangir", "Uday", "Amaia", "Ayub"],
  "moduluak": {
@@ -116,26 +116,27 @@ window.PLAN = {
    "id": "2.2",
    "izena": "2. atala",
    "azpititulua": "IT/OT, web segurua eta monitorizazioa",
-   "helburua": "Monitorizazioa (SIEM) gehitu, ingurune industriala (OT) segmentatu eta babestu, PHP salerosketa-webgune segurua garatu eta hedatu, eta compliance eredua eta OT gorabeheren kudeaketa landu.",
+   "helburua": "Monitorizazioa (Wazuh SIEM, gutxienez 5 iturri) gehitu, konektibitate-probak eta konfigurazioen kopiak bertsionatu, ingurune industriala (PLC + HMI) segmentatu eta modu seguruan atzitu, PHP salerosketa-webgune segurua garatu eta hedatu, eta compliance eredua eta OT gorabeheren kudeaketa landu.",
    "hasiera": "2026-12-03",
    "amaiera": "2026-12-16",
    "blokeak": [
     {
      "kodea": "SSG",
-     "izenburua": "Sareak eta sistemak gotortzea",
+     "izenburua": "Sareak eta sistemak gotortzea — SIEM, probak eta segurtasun-kopiak",
      "atazak": [
-      {"izena": "Wazuh SIEM/HIDS instalatu eta alerta-arauak definitu", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 4, "kideak": [ "Ayub" ], "egoera": "egiteke", "azalpena": "Wazuh hedatu ekipoen gertaerak zentralizatzeko, eta erasoak detektatzeko alerta-arauak definitu."},
-      {"izena": "Honeynet/honeypot (T-Pot) jarri eta probatu", "hasi": "2026-12-04", "buka": "2026-12-05", "h": 2, "kideak": [ "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "T-Pot plataforma hedatu erasotzaileen jarduera erakartzeko, detektatzeko eta aztertzeko."}
+      {"izena": "Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 5, "kideak": [ "Ayub" ], "egoera": "egiteke", "azalpena": "Wazuh ondo hedatu eta gutxienez 5 iturri lotu (adib. pfSense, Mikrotik, Active Directory, web-zerbitzaria eta Proxmox), agente edo syslog bidez, eta datuak iristen direla egiaztatu. SSG 7 · %10,5."},
+      {"izena": "Konektibitate probak definitu eta pasatu", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 3, "kideak": [ "Jehangir", "Amaia" ], "egoera": "egiteke", "azalpena": "Espero diren arau guztiak jasotzen dituen konektibitate-proba definitu (baimendutako eta debekatutako bideak), pasatu eta emaitzak dokumentatu, faltan kasurik utzi gabe. SSG 8 · %3."},
+      {"izena": "Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": [ "Jehangir" ], "egoera": "egiteke", "azalpena": "Gailu guztien konfigurazioen kopiak bertsio-kontrol batekin gorde (adib. Git), prozedura dokumentatu eta hobekuntzak proposatu. SSG 9 · %6."}
      ]
     },
     {
      "kodea": "SSG",
      "izenburua": "IT/OT integrazioa eta segurtasun industriala",
      "atazak": [
-      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 4, "kideak": [ "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri."},
-      {"izena": "Ingurune industriala birsortu (OpenPLC + FUXA SCADA)", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 5, "kideak": [ "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "Ekoizpen-lerro baten simulazioa sortu: OpenPLC bidezko PLCa eta FUXA bidezko SCADA interfazea."},
-      {"izena": "OT honeypot (Conpot) eta Modbus arauak IPS-an konfiguratu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": [ "Jehangir", "Ayub" ], "egoera": "egiteke", "azalpena": "Conpot bidez OT honeypot-a jarri eta IPS-an Modbus trafikoa kontrolatzeko arauak konfiguratu."},
-      {"izena": "OT mehatxuen txostena idatzi (IEC 62443 zonak eta kanalak)", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 3, "kideak": [ "Amaia" ], "egoera": "egiteke", "azalpena": "OT inguruneko mehatxuak aztertu eta IEC 62443 zonen eta kanalen arabera dokumentatu."}
+      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 4, "kideak": [ "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri, OT gailuetarako sarbide segururako oinarria."},
+      {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 5, "kideak": [ "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "PLCa instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
+      {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 4, "kideak": [ "Jehangir", "Ayub" ], "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
+      {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "kideak": [ "Amaia" ], "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."}
      ]
     },
     {
