@@ -46,7 +46,8 @@ window.PLAN = {
       {"izena": "VLANak, ACLak eta port-security switch-etan konfiguratu", "hasi": "2026-10-30", "buka": "2026-11-03", "h": 5, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "Switch-etan VLANak sortu, ACLak aplikatu eta port-security bidez baimendu gabeko gailuak blokeatu."},
       {"izena": "Active Directory domeinua, GPOak eta 802.1X/RADIUS + MFA ezarri", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 6, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "Domeinua muntatu, segurtasun-politikak GPO bidez zabaldu eta sarbidea 802.1X/RADIUS eta MFA bidez babestu."},
       {"izena": "Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 3, "kideak": [ "Uday" ], "egoera": "eginda", "azalpena": "Bi kokapenen artean site-to-site tunel zifratua konfiguratu."},
-      {"izena": "3-2-1 babeskopiak eta zerbitzari zaharra babeskopia-biltegi gisa gotortu", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 3, "kideak": [ "Uday" ], "egoera": "eginda", "azalpena": "3-2-1 estrategia ezarri (3 kopia, 2 euskarri, 1 kanpoan) eta zerbitzari zaharra babeskopia-biltegi gotortu gisa berrerabili."}
+      {"izena": "3-2-1 babeskopiak eta zerbitzari zaharra babeskopia-biltegi gisa gotortu", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 3, "kideak": [ "Uday" ], "egoera": "eginda", "azalpena": "3-2-1 estrategia ezarri (3 kopia, 2 euskarri, 1 kanpoan) eta zerbitzari zaharra babeskopia-biltegi gotortu gisa berrerabili."},
+      {"izena": "Gailuetara FQDN bidezko sarbide ziurtatua (SSH eta WebGUI)", "hasi": "2026-11-10", "buka": "2026-11-11", "h": 3, "kideak": ["Uday", "Jehangir"], "egoera": "eginda", "azalpena": "EN-pfSense, EN-Mikrotik eta U1 Palo Alto IT/OT web-interfazeak eta EN-CertServ, U1-DMZIT-XAMPP eta U1-DMZOT-Ubuntu SSH zerbitzuak ziurtatu, FQDN bidez. SSG 5 · %8."}
      ]
     },
     {
@@ -137,8 +138,7 @@ window.PLAN = {
       {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 5, "kideak": ["Uday", "Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "PLCa (OpenPLC) instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako (FUXA SCADA) komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
       {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 4, "kideak": ["Uday", "Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
       {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."},
-       {"izena": "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "OT sarean Conpot honeypot-a hedatu eta IPS-an Modbus trafikorako arauak konfiguratu, OT aldearen aurkako erasoak detektatzeko."},
-       {"izena": "OT mehatxuen txostena idatzi (IEC 62443 zonak eta kanalak)", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 3, "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "OT inguruneko mehatxuak aztertu eta IEC 62443 estandarraren zonak eta kanalak definitzen dituen txostena idatzi."}
+       {"izena": "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "OT sarean Conpot honeypot-a hedatu eta IPS-an Modbus trafikorako arauak konfiguratu, OT aldearen aurkako erasoak detektatzeko."}
      ]
     },
      {
@@ -146,7 +146,6 @@ window.PLAN = {
       "izenburua": "Sareak eta sistemak gotortzea — sarbide segurua, pasahitzak eta VPN",
       "atazak": [
        {"izena": "Pasahitz-kudeatzailea ezarri eta pasahitz-politika idatzi", "hasi": "2026-12-04", "buka": "2026-12-05", "h": 2, "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "Taldekide guztiek beren ekipotik erabil dezaketen pasahitz-kudeatzaile segurua ezarri, eta pasahitz-politika osoa idatzi (konplexutasuna, aldatzeko epea...). SSG 4 · %5."},
-       {"izena": "Gailuetara FQDN bidezko sarbide ziurtatua (SSH eta WebGUI)", "hasi": "2026-12-07", "buka": "2026-12-08", "h": 3, "kideak": ["Uday", "Jehangir"], "egoera": "egiteke", "azalpena": "EN-pfSense, EN-Mikrotik eta U1 Palo Alto IT/OT web-interfazeak eta EN-CertServ, U1-DMZIT-XAMPP eta U1-DMZOT-Ubuntu SSH zerbitzuak ziurtatu, FQDN bidez. SSG 5 · %8."},
        {"izena": "P2B VPN-a (OpenVPN), politikak eta Zero Trust egiaztatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 3, "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "OpenVPN bidezko bezero-egoitza VPN-a funtzionatzen utzi, eskatutako politikak konfiguratu eta irekita egon behar ez den atakarik edo biderik ez dagoela egiaztatu. SSG 6 · %3,75."},
        {"izena": "Honeynet / honeypot-a (T-Pot) jarri eta probatu", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 2, "kideak": ["Uday"], "egoera": "egiteke", "azalpena": "T-Pot honeynet-a hedatu, erasoak erakartzen dituela probatu eta jasotako datuak aztertu."}
       ]
@@ -254,7 +253,7 @@ window.PLAN.errubrika = {
   {"kodea": "SSG", "irizpidea": "Konfigurazioen segurtasun-kopiak bertsio-kontrolarekin (SSG 9)", "pisua": 6, "atazak": ["Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin"]},
   {"kodea": "SSG", "irizpidea": "PLCa konfiguratu eta HMI-rekin komunikatu (SSG 10)", "pisua": 3, "atazak": ["IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta"]},
   {"kodea": "SSG", "irizpidea": "PLCetara kanpotik modu seguruan konektatu (SSG 10)", "pisua": 3, "atazak": ["PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)"]},
-  {"kodea": "SSG", "irizpidea": "OT aldeari erasoak simulatu eta dokumentatu (SSG 10)", "pisua": 3, "atazak": ["OT aldeari erasoak simulatu eta dokumentatu", "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "OT mehatxuen txostena idatzi (IEC 62443 zonak eta kanalak)"]},
+  {"kodea": "SSG", "irizpidea": "OT aldeari erasoak simulatu eta dokumentatu (SSG 10)", "pisua": 3, "atazak": ["OT aldeari erasoak simulatu eta dokumentatu", "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu"]},
   {"kodea": "ESJ", "irizpidea": "Eraso-bektoreak eta arriskuak (ESJ 4)", "pisua": 3, "atazak": ["Webgunean erroreak bilatu, konpondu eta dokumentatu", "Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu"]},
   {"kodea": "ESJ", "irizpidea": "Ahulezien zerrenda (ESJ 5)", "pisua": 0.3, "atazak": ["Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu"]},
   {"kodea": "ESJ", "irizpidea": "XSS, SQLi, pasahitzak eta saioak (ESJ 6)", "pisua": 10, "atazak": ["Webgunean erroreak bilatu, konpondu eta dokumentatu", "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa"]},
