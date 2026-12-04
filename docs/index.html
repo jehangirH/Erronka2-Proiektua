@@ -82,14 +82,15 @@
     <div class="wrap">
       <header class="sec-h">
         <h2>Kronograma</h2>
-        <p>Barra bakoitza ataza bat da, hasiera-egunetik bukaera-egunera, eta barruan ordu estimatuak ditu. Asteburuak ilunago daude eta gaurko eguna urre-kolorez nabarmentzen da.</p>
+        <p>Barra bakoitza ataza bat da, hasiera-egunetik bukaera-egunera. Kolorea eta betegarria atazaren aurrerapenaren araberakoak dira. Gaurko eguna urre-kolorez nabarmentzen da, eta lerro gorriak oraingo ordua markatzen du, denbora errealean.</p>
       </header>
+      <p class="live" id="live" aria-live="off"></p>
       <div class="g-head">
         <div class="tabs" role="tablist" id="g-tabs"></div>
         <ul class="legend" id="legend"></ul>
       </div>
       <div class="panel gantt-wrap"><div class="gantt" id="gantt"></div></div>
-      <p class="hint">Pasatu sagua barra baten gainetik xehetasunak ikusteko. Mugikorrean, mugitu kronograma horizontalki.</p>
+      <p class="hint">Egin klik barra batean aurrerapena aldatzeko (% 0, 25, 50, 75 edo 100). Pasatu sagua gainetik xehetasunak ikusteko. Mugikorrean, mugitu kronograma horizontalki.</p>
     </div>
   </section>
 
@@ -97,7 +98,7 @@
     <div class="wrap">
       <header class="sec-h">
         <h2>Atazak</h2>
-        <p>Ataza guztiak, atalka eta irakasgaika taldekatuta. Zenbakiak (adib. 2.05) kronogramako berberak dira.</p>
+        <p>Ataza guztiak, atalka eta irakasgaika taldekatuta. Markatu aurrerapena laukiarekin (eginda) edo graduatzailearekin (% 0-100): automatikoki gordetzen da eta kronograma, atalak eta errubrika berehala eguneratzen dira.</p>
       </header>
       <div class="tools no-print">
         <label class="search"><span class="sr">Bilatu</span><input type="search" id="f-q" placeholder="Bilatu ataza bat…" autocomplete="off"></label>
@@ -105,6 +106,12 @@
         <label class="sel"><span>Egoera</span><select id="f-egoera"><option value="">Guztiak</option></select></label>
         <label class="sel"><span>Irakasgaia</span><select id="f-kodea"><option value="">Guztiak</option></select></label>
         <p class="count" id="f-count" aria-live="polite"></p>
+      </div>
+      <div class="save no-print" id="save">
+        <p class="sv-txt"></p>
+        <span class="sv-flash" role="status"></span>
+        <button type="button" class="btn ghost" id="sv-export" title="Aurrerapen hau duen data.js deskargatu, GitHub-era igotzeko eta taldearekin partekatzeko">Esportatu data.js</button>
+        <button type="button" class="btn ghost" id="sv-reset">Berrezarri</button>
       </div>
       <div id="tables"></div>
     </div>
@@ -157,13 +164,14 @@
             <div><dt><span class="badge eginda">Eginda</span></dt><dd>Ataza amaituta dago.</dd></div>
             <div><dt><span class="badge egiten">Egiten</span></dt><dd>Ataza martxan dago.</dd></div>
             <div><dt><span class="badge egiteke">Egiteke</span></dt><dd>Ataza oraindik hasi gabe dago.</dd></div>
+            <div><dt><span class="sws"><i class="sw p25"></i><i class="sw p50"></i><i class="sw p75"></i><i class="sw p100"></i></span></dt><dd>Aurrerapena: % 25, 50, 75 eta 100 (kronogramako koloreak).</dd></div>
             <div><dt><span class="late-tag">Epez kanpo</span></dt><dd>Bukaera-data pasatu da eta ataza ez dago eginda.</dd></div>
           </dl>
           <h3 class="mt">Plangintzaren irizpideak</h3>
           <ul class="plain">
             <li>Ataza bakoitza ikastaroko irakasgai bati lotuta dago, ebaluazioa errazteko.</li>
             <li>Lehenik diseinua eta oinarriak, gero inplementazioa, eta azkenik probak, txostenak eta aurkezpena.</li>
-            <li>Egoerak taldeak eguneratzen ditu lana aurrera doan heinean.</li>
+            <li>Aurrerapena orrian bertan markatzen da eta nabigatzailean gordetzen da. Taldeko guztiek ikus dezaten, «Esportatu data.js» sakatu eta fitxategia GitHub-eko <code>docs/</code> karpetan ordeztu.</li>
             <li>Iturri-datuak: <code id="iturria"></code></li>
           </ul>
         </div>
