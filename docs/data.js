@@ -1,14 +1,13 @@
 // Erronka 2 · Planifikazioaren datuak
 // Orria eguneratzeko, fitxategi hau bakarrik aldatu behar da.
 // egoera: "eginda" | "egiten" | "egiteke"   ·   datak: "UUUU-HH-EE"
-// arduraduna (aukerakoa): atazaren arduradun nagusia; kideak-en gainerakoak laguntzaileak dira
-// Iturria: Zubizarreta_Erronka2_Planifikazioa_v4.xlsx
+// Iturria: Zubizarreta_Erronka2_Planifikazioa_v2.xlsx + Errubrika_Ziber_E2_26-27_T4.xlsx
 window.PLAN = {
  "proiektua": "Erronka 2 — Egiturak indartzen",
  "enpresa": "Zubizarreta gailetak",
  "ikastaroa": "Zibersegurtasuneko espezializazio-ikastaroa · UNI Eibar-Ermua",
  "eguneratua": "2026-12-04",
- "iturria": "Zubizarreta_Erronka2_Planifikazioa_v4.xlsx",
+ "iturria": "Zubizarreta_Erronka2_Planifikazioa_v2.xlsx + Errubrika_Ziber_E2_26-27_T4.xlsx",
  "taldea": ["Jehangir", "Uday", "Amaia", "Ayub"],
  "moduluak": {
   "PLAN": "Plangintza eta antolaketa",
@@ -125,19 +124,19 @@ window.PLAN = {
      "kodea": "SSG",
      "izenburua": "Sareak eta sistemak gotortzea — SIEM, probak eta segurtasun-kopiak",
      "atazak": [
-      {"izena": "Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 5, "arduraduna": "Uday", "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "Wazuh ondo hedatu eta gutxienez 5 iturri lotu (adib. pfSense, Mikrotik, Active Directory, web-zerbitzaria eta Proxmox), agente edo syslog bidez, eta datuak iristen direla egiaztatu. SSG 7 · %10,5."},
-      {"izena": "Konektibitate probak definitu eta pasatu", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 3, "arduraduna": "Uday", "kideak": ["Uday", "Jehangir", "Amaia"], "egoera": "egiteke", "azalpena": "Espero diren arau guztiak jasotzen dituen konektibitate-proba definitu (baimendutako eta debekatutako bideak), pasatu eta emaitzak dokumentatu, faltan kasurik utzi gabe. SSG 8 · %3."},
-      {"izena": "Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "arduraduna": "Uday", "kideak": ["Uday", "Jehangir"], "egoera": "egiteke", "azalpena": "Gailu guztien konfigurazioen kopiak bertsio-kontrol batekin gorde (adib. Git), prozedura dokumentatu eta hobekuntzak proposatu. SSG 9 · %6."}
+      {"izena": "Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 5, "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "Wazuh ondo hedatu eta gutxienez 5 iturri lotu (adib. pfSense, Mikrotik, Active Directory, web-zerbitzaria eta Proxmox), agente edo syslog bidez, eta datuak iristen direla egiaztatu. SSG 7 · %10,5."},
+      {"izena": "Konektibitate probak definitu eta pasatu", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 3, "kideak": ["Uday", "Jehangir", "Amaia"], "egoera": "egiteke", "azalpena": "Espero diren arau guztiak jasotzen dituen konektibitate-proba definitu (baimendutako eta debekatutako bideak), pasatu eta emaitzak dokumentatu, faltan kasurik utzi gabe. SSG 8 · %3."},
+      {"izena": "Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Uday", "Jehangir"], "egoera": "egiteke", "azalpena": "Gailu guztien konfigurazioen kopiak bertsio-kontrol batekin gorde (adib. Git), prozedura dokumentatu eta hobekuntzak proposatu. SSG 9 · %6."}
      ]
     },
     {
      "kodea": "SSG",
      "izenburua": "IT/OT integrazioa eta segurtasun industriala",
      "atazak": [
-      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 4, "arduraduna": "Uday", "kideak": ["Uday", "Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri, OT gailuetarako sarbide segururako oinarria."},
-      {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 5, "arduraduna": "Uday", "kideak": ["Uday", "Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "PLCa (OpenPLC) instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako (FUXA SCADA) komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
-      {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 4, "arduraduna": "Uday", "kideak": ["Uday", "Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
-      {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "arduraduna": "Uday", "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."},
+      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-05", "h": 4, "kideak": ["Uday", "Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri, OT gailuetarako sarbide segururako oinarria."},
+      {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-07", "buka": "2026-12-09", "h": 5, "kideak": ["Uday", "Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "PLCa (OpenPLC) instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako (FUXA SCADA) komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
+      {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 4, "kideak": ["Uday", "Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
+      {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."},
        {"izena": "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Uday", "Ayub"], "egoera": "egiteke", "azalpena": "OT sarean Conpot honeypot-a hedatu eta IPS-an Modbus trafikorako arauak konfiguratu, OT aldearen aurkako erasoak detektatzeko."},
        {"izena": "OT mehatxuen txostena idatzi (IEC 62443 zonak eta kanalak)", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 3, "kideak": ["Uday", "Amaia"], "egoera": "egiteke", "azalpena": "OT inguruneko mehatxuak aztertu eta IEC 62443 estandarraren zonak eta kanalak definitzen dituen txostena idatzi."}
      ]
@@ -156,12 +155,12 @@ window.PLAN = {
      "kodea": "ESJ",
      "izenburua": "Ekoizpen seguruan jartzea — PHP salerosketa-webgunea",
      "atazak": [
-      {"izena": "Datu-basearen egitura diseinatu (erabiltzaileak, produktuak, kategoriak, eskaerak, ordainketak)", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 3, "kideak": [ "Jehangir", "Amaia" ], "egoera": "egiteke", "azalpena": "Datu-basearen eredua diseinatu: erabiltzaileak, produktuak, kategoriak, eskaerak eta ordainketak."},
+      {"izena": "Datu-basearen egitura diseinatu (erabiltzaileak, produktuak, kategoriak, eskaerak, ordainketak)", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 3, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "Datu-basearen eredua diseinatu: erabiltzaileak, produktuak, kategoriak, eskaerak eta ordainketak."},
        {"izena": "GitHub errepositorioa eta lanerako branch-ak prestatu", "hasi": "2026-12-04", "buka": "2026-12-04", "h": 1, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "Webgunearen errepositorioa GitHub-en sortu eta lanerako branch-ak (main, develop, feature) eta talde-lanaren fluxua prestatu. ESJ 8 · %1,25."},
       {"izena": "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)", "hasi": "2026-12-04", "buka": "2026-12-11", "h": 10, "kideak": [ "Jehangir", "Uday" ], "egoera": "egiteke", "azalpena": "Salerosketa-webgunea garatu: produktu-katalogoa, erosketa-saskia eta eskaeren kudeaketa."},
       {"izena": "Rolak eta baimenak garatu (bezeroa, banatzailea, admin)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 4, "kideak": [ "Uday" ], "egoera": "egiteke", "azalpena": "Erabiltzaile-rolak (bezeroa, banatzailea, admin) eta bakoitzaren baimenak inplementatu."},
       {"izena": "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 6, "kideak": [ "Jehangir" ], "egoera": "egiteke", "azalpena": "Kontsulta prestatuak (PDO), pasahitzen hash-a Argon2id-ekin eta CSRF eta XSS erasoen aurkako babesa ezarri. Saioak kasu guztietan babestu (cookie seguruak, saio-IDa berritu, iraungitzea). ESJ 6 · %10."},
-      {"izena": "GitHub Actions CI/CD workflow-a konfiguratu (PHPStan, PHPUnit, deploy)", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 4, "kideak": [ "Amaia" ], "egoera": "egiteke", "azalpena": "GitHub Actions bidez analisi estatikoa (PHPStan), probak (PHPUnit) eta hedapena automatizatu."},
+      {"izena": "GitHub Actions CI/CD workflow-a konfiguratu (PHPStan, PHPUnit, deploy)", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 4, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "GitHub Actions bidez analisi estatikoa (PHPStan), probak (PHPUnit) eta hedapena automatizatu."},
        {"izena": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua", "hasi": "2026-12-07", "buka": "2026-12-11", "h": 6, "kideak": ["Jehangir", "Amaia"], "egoera": "egiteke", "azalpena": "Android aplikazioak behar dituen baimenak aztertu, erabaki eta inplementatu, eta datuak modu seguruan biltegiratzen direla bermatu (Keystore, datu enkriptatuak), probekin. ESJ 7 · %30."},
        {"izena": "Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu", "hasi": "2026-12-07", "buka": "2026-12-08", "h": 2, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Aplikazioen segurtasun-maila zehaztu, eraso-bektore ohikoenak eta haien arriskuak identifikatu, eta ahulezien zerrenda osoa eta azaldua egin. ESJ 4 · ESJ 5."},
        {"izena": "Webgunea eta zerbitzuak Docker kontenedoreetan hedatu", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 2, "kideak": ["Ayub"], "egoera": "egiteke", "azalpena": "Webgunea eta behar diren zerbitzuak (datu-basea...) kontenedoreetan hedatu, docker-compose bidez, guztiak ondo konfiguratuta eta funtzionatzen. ESJ 8 · %1,25."}
@@ -178,10 +177,11 @@ window.PLAN = {
       "kodea": "HE",
       "izenburua": "Hacking etikoa — pasahitzak, eskalada eta mugikorra",
       "atazak": [
-       {"izena": "Pasahitz-erasoa (Hydra / John the Ripper) egin eta dokumentatu", "hasi": "2026-12-07", "buka": "2026-12-08", "h": 2, "kideak": ["Ayub"], "egoera": "egiteke", "azalpena": "Hiztegi egoki batekin pasahitz-eraso bat egin, eta baliabideak eta pausoak zehatz dokumentatu. HE 4 · %7,5."},
-       {"izena": "Pribilegio-eskalada eta baimendu gabeko datuetarako sarbidea", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "Ahultasun egoki bat erabiliz pribilegioen eskalada lortu eta baimendu gabeko datuetara sartu, erasoa errepikatzeko adina informazioz dokumentatuta. HE 5 · %9."},
-       {"izena": "Mugikor-aplikazioaren analisia (adb, drozer) eta gomendioak", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "kideak": ["Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "Bezero aldeko aplikazioa adb eta drozer bidez aztertu, osagai motaren arabera dokumentatu eta konpontzeko gomendioak eman. HE 6 · %12."},
-       {"izena": "Aurkitutako ahultasunak dokumentatu eta konponbideak proposatu", "hasi": "2026-12-15", "buka": "2026-12-15", "h": 2, "kideak": ["Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "2. ataleko proba guztietan aurkitutako ahultasunak larritasunaren arabera sailkatu, ondorioak azaldu eta epe motz, ertain eta luzerako konponbideak proposatu."}
+       {"izena": "Baimendutako proba-ingurunean pasahitz bidezko erasoa egin eta dokumentatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 2, "kideak": ["Ayub"], "egoera": "egiteke", "azalpena": "Hiztegi egoki batekin (Hydra / John the Ripper) pasahitz-eraso bat egin, eta baliabideak eta pausoak zehatz dokumentatu. HE 4 · %7,5."},
+       {"izena": "Proba-ingurunean pribilegioen eskalada egin eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 3, "kideak": ["Ayub"], "egoera": "egiteke", "azalpena": "Ahultasun egoki bat erabiliz pribilegioen eskalada lortu, eta erasoa errepikatzeko adina informazioz dokumentatu. HE 5 · %4,5."},
+       {"izena": "Webguneko baimenik gabeko datuetarako sarbidea aztertu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 3, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "Baimendu gabeko datuetara sarbidea ematen duen ahultasuna aurkitu eta erabili, eta erasoa errepikatzeko adina informazioz dokumentatu. HE 5 · %4,5."},
+       {"izena": "Mugikorreko aplikazioaren ahultasunak ADB eta Drozer bidez aztertu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 3, "kideak": ["Amaia", "Ayub"], "egoera": "egiteke", "azalpena": "Bezero aldeko aplikazioa adb eta drozer bidez aztertu eta osagai motaren arabera dokumentatu, konpontzeko gomendioekin. HE 6 · %12."},
+       {"izena": "Aurkitutako ahultasunak dokumentatu eta konponbideak proposatu", "hasi": "2026-12-15", "buka": "2026-12-15", "h": 2, "kideak": ["Jehangir", "Ayub"], "egoera": "egiteke", "azalpena": "2. ataleko proba guztietan aurkitutako ahultasunak larritasunaren arabera sailkatu, ondorioak azaldu eta epe motz, ertain eta luzerako konponbideak proposatu. HE 3 · %9."}
       ]
      },
      {
@@ -198,7 +198,7 @@ window.PLAN = {
      "kodea": "ZAA",
      "izenburua": "Zibersegurtasunaren arloko araudia",
      "atazak": [
-      {"izena": "Erantzukizun penaleko eredua definitu (UNE 19601 / ISO 37001)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": [ "Uday" ], "egoera": "egiteke", "azalpena": "Erantzukizun penala prebenitzeko eredua (compliance) definitu, UNE 19601 eta ISO 37001 arauetan oinarrituta."},
+      {"izena": "Erantzukizun penaleko eredua definitu (UNE 19601 / ISO 37001)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Erantzukizun penala prebenitzeko eredua (compliance) definitu, UNE 19601 eta ISO 37001 arauetan oinarrituta."},
        {"izena": "Erakundeari aplikagarriak diren legeak, arauak eta estandarrak identifikatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 2, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Erantzukizun penalari eta compliance-ari dagozkion lege, arau eta estandar aplikagarriak modu zehatzean identifikatu. ZAA 3 · %5."},
        {"izena": "Legeak eta arauak betetzeko segurtasun-plana garatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 3, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Lege eta arauen betetzea bermatzen duen segurtasun-plan zehatza eta garatua idatzi. ZAA 3 · %5."},
        {"izena": "Araudia betetzeko prozedurak definitu eta dokumentatu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 2, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Lege eta arauak betetzeko prozedura multzoa modu zehatzean definitu eta dokumentatu. ZAA 3 · %5."}
@@ -239,3 +239,51 @@ window.PLAN.dokumentuak = [
  {"kodea": "ZAA", "izenburua": "Datu pertsonalen babesa", "azalpena": "RGPD eta LOPDGDD betetzeko printzipioak, tratamenduen erregistroa eta prozedurak.", "fitxategia": "dokumentuak/ZAA/03_Datu_pertsonalen_babesa.docx", "kb": 19, "aurkibidea": ["1. Helburua eta oinarria", "2. RGPDren printzipioak Zubizarretan", "3. Datu-tratamenduen erregistroa", "4. Prozedurak", "5. Zehapenak", "6. Ondorioa"]},
  {"kodea": "ZG/SGSI", "izenburua": "SGSIa eta gorabeheren erantzun-plana", "azalpena": "ISO/IEC 27001 eta ISA/IEC 62443 oinarri hartuta: arriskuak, erantzun-plana eta komunikazio-plana.", "fitxategia": "dokumentuak/ZG-SGSI/02_SGSI.docx", "kb": 32, "aurkibidea": ["1. SGSIa Zubizarretan", "2. Ekoizpen-sarea babesteko: ISA/IEC 62443", "3. Arriskuak eta mehatxuak", "4. Gorabeheren erantzun-plana", "5. Komunikazio-plana", "6. Neurketa, probak eta hobekuntza", "7. Ondorioa"]}
 ];
+
+// Errubrika: irizpide bakoitzaren pisua (ikasgaiko notaren %) eta hura lantzen duten atazak (izenez).
+window.PLAN.errubrika = {
+ "pisuak": {"SSG": 49.5, "ESJ": 47.05, "OF": 12, "HE": 48.5, "AAI": 68.5, "ZAA": 28.75, "ZG/SGSI": 60},
+ "irizpideak": [
+  {"kodea": "SSG", "irizpidea": "IP helbideratzea, bideratzea eta NAT (SSG 1)", "pisua": 1.5, "atazak": ["Sare-eskema diseinatu: VLANak, azpisareak (VLSM), DMZ eta helbideratzea", "Suebaki perimetrala (pfSense) instalatu eta iragazki-arauak (default deny) konfiguratu"]},
+  {"kodea": "SSG", "irizpidea": "VLANak eta trunk lotura (SSG 2)", "pisua": 1.5, "atazak": ["VLANak, ACLak eta port-security switch-etan konfiguratu"]},
+  {"kodea": "SSG", "irizpidea": "Pasahitzen kudeaketa eta politika (SSG 4)", "pisua": 5, "atazak": ["Pasahitz-kudeatzailea ezarri eta pasahitz-politika idatzi"]},
+  {"kodea": "SSG", "irizpidea": "Gailuetara FQDN bidezko sarbide ziurtatua (SSG 5)", "pisua": 8, "atazak": ["Gailuetara FQDN bidezko sarbide ziurtatua (SSH eta WebGUI)"]},
+  {"kodea": "SSG", "irizpidea": "Egoitzen arteko VPNa, P2B VPNa, politikak eta Zero Trust (SSG 6)", "pisua": 5, "atazak": ["Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "P2B VPN-a (OpenVPN), politikak eta Zero Trust egiaztatu"]},
+  {"kodea": "SSG", "irizpidea": "SIEM sistema: Wazuh, gutxienez 5 iturri (SSG 7)", "pisua": 10.5, "atazak": ["Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso"]},
+  {"kodea": "SSG", "irizpidea": "Konektibitate-probak definitu eta pasatu (SSG 8)", "pisua": 3, "atazak": ["Konektibitate probak definitu eta pasatu"]},
+  {"kodea": "SSG", "irizpidea": "Konfigurazioen segurtasun-kopiak bertsio-kontrolarekin (SSG 9)", "pisua": 6, "atazak": ["Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin"]},
+  {"kodea": "SSG", "irizpidea": "PLCa konfiguratu eta HMI-rekin komunikatu (SSG 10)", "pisua": 3, "atazak": ["IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta"]},
+  {"kodea": "SSG", "irizpidea": "PLCetara kanpotik modu seguruan konektatu (SSG 10)", "pisua": 3, "atazak": ["PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)"]},
+  {"kodea": "SSG", "irizpidea": "OT aldeari erasoak simulatu eta dokumentatu (SSG 10)", "pisua": 3, "atazak": ["OT aldeari erasoak simulatu eta dokumentatu", "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "OT mehatxuen txostena idatzi (IEC 62443 zonak eta kanalak)"]},
+  {"kodea": "ESJ", "irizpidea": "Eraso-bektoreak eta arriskuak (ESJ 4)", "pisua": 3, "atazak": ["Webgunean erroreak bilatu, konpondu eta dokumentatu", "Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu"]},
+  {"kodea": "ESJ", "irizpidea": "Ahulezien zerrenda (ESJ 5)", "pisua": 0.3, "atazak": ["Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu"]},
+  {"kodea": "ESJ", "irizpidea": "XSS, SQLi, pasahitzak eta saioak (ESJ 6)", "pisua": 10, "atazak": ["Webgunean erroreak bilatu, konpondu eta dokumentatu", "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa"]},
+  {"kodea": "ESJ", "irizpidea": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua (ESJ 7)", "pisua": 30, "atazak": ["Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua"]},
+  {"kodea": "ESJ", "irizpidea": "Kontenedoreak (ESJ 8)", "pisua": 1.25, "atazak": ["Webgunea eta zerbitzuak Docker kontenedoreetan hedatu"]},
+  {"kodea": "ESJ", "irizpidea": "Bertsio-kontrola branch-ekin (ESJ 8)", "pisua": 1.25, "atazak": ["GitHub errepositorioa eta lanerako branch-ak prestatu", "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)"]},
+  {"kodea": "ESJ", "irizpidea": "CI/CD pipeline-a GitHub Actions-ekin (ESJ 8)", "pisua": 1.25, "atazak": ["GitHub Actions CI/CD workflow-a konfiguratu (PHPStan, PHPUnit, deploy)"]},
+  {"kodea": "OF", "irizpidea": "Datu-basera konexioa (OF 4)", "pisua": 5, "atazak": ["Python script-a: irudirik gabeko erabiltzaileak bilatu datu-basean (SELECT)"]},
+  {"kodea": "OF", "irizpidea": "Emailak bidaltzea (OF 4)", "pisua": 5, "atazak": ["Emaila bidaltzeko automatizazioa (smtplib + STARTTLS) eta bidalketen erregistroa", "Errore-kudeaketa (try/except) eta logging gehitu"]},
+  {"kodea": "OF", "irizpidea": "Atazaren exekuzio automatikoa (OF 4)", "pisua": 2, "atazak": ["Script-aren exekuzio automatikoa (cron) eta maiztasuna arrazoitu"]},
+  {"kodea": "HE", "irizpidea": "Auditoriaren planifikazioa (HE 1)", "pisua": 2.5, "atazak": ["Auditoria-plana eta idatzizko baimena prestatu"]},
+  {"kodea": "HE", "irizpidea": "Ahulezia eta eraso motak (HE 1)", "pisua": 5, "atazak": ["Zerbitzuen azterketa (Nmap, WhatWeb eta Gobuster)", "Web aplikazioaren segurtasun-probak egitea (SQL Injection, XSS, autentifikazioa eta saioen kudeaketa)"]},
+  {"kodea": "HE", "irizpidea": "Zerbitzuak, ahuleziak, txostena eta gomendioak (HE 3)", "pisua": 12.5, "atazak": ["Web zerbitzariaren eta aplikazioaren konfigurazioaren azterketa (HTTP, HTTPS, segurtasun-goiburuak eta cookieak)", "Emaitzak aztertzea eta dokumentatzea", "Aurkitutako ahultasunak dokumentatu eta konponbideak proposatu"]},
+  {"kodea": "HE", "irizpidea": "Pasahitz-erasoa (HE 4)", "pisua": 7.5, "atazak": ["Baimendutako proba-ingurunean pasahitz bidezko erasoa egin eta dokumentatu"]},
+  {"kodea": "HE", "irizpidea": "Pribilegioen eskalada (HE 5)", "pisua": 4.5, "atazak": ["Proba-ingurunean pribilegioen eskalada egin eta dokumentatu"]},
+  {"kodea": "HE", "irizpidea": "Baimendu gabeko datuetarako sarbidea (HE 5)", "pisua": 4.5, "atazak": ["Webguneko baimenik gabeko datuetarako sarbidea aztertu eta dokumentatu"]},
+  {"kodea": "HE", "irizpidea": "Mugikor-aplikazioaren analisia: adb eta drozer (HE 6)", "pisua": 12, "atazak": ["Mugikorreko aplikazioaren ahultasunak ADB eta Drozer bidez aztertu"]},
+  {"kodea": "AAI", "irizpidea": "Memoriaren eta sare-paketeen analisia (AAI 2)", "pisua": 15.75, "atazak": ["Ebidentziak bildu modu seguruan (RAM, SHA-256 hash-ak)", "Analisia egin (Volatility) eta sare-kaptura (Wireshark)", "Disko-analisia (Autopsy) eta sare-kaptura NetworkMiner-ekin"]},
+  {"kodea": "AAI", "irizpidea": "Diskoen analisia (AAI 2)", "pisua": 15.75, "atazak": ["Disko-analisia (Autopsy) eta sare-kaptura NetworkMiner-ekin"]},
+  {"kodea": "AAI", "irizpidea": "Gailu mugikorren auzitegi-analisia (AAI 3)", "pisua": 10, "atazak": ["Gailu mugikorraren auzitegi-analisia, zaintza-katearekin"]},
+  {"kodea": "AAI", "irizpidea": "Cloud-eko auzitegi-analisia (AAI 4)", "pisua": 20, "atazak": ["Cloud-eko auzitegi-analisia, zaintza-katearekin"]},
+  {"kodea": "AAI", "irizpidea": "Peritu-txostena eta dokumentazioa (AAI 6)", "pisua": 7, "atazak": ["Zaintza-katea (Chain of Custody): txantiloia definitu", "Ikerketaren dokumentazioa (CherryTree)", "Peritu-txostena: tekniko eta exekutiboa, eranskinekin"]},
+  {"kodea": "ZAA", "irizpidea": "Legeak, arauak eta segurtasun-plana (ZAA 1)", "pisua": 3.75, "atazak": ["Araudi aplikagarriak aztertu (RGPD, LOPDGDD, ISO 27001, IEC 62443)"]},
+  {"kodea": "ZAA", "irizpidea": "Erantzukizun penala: legeak eta arauak (ZAA 3)", "pisua": 5, "atazak": ["Erakundeari aplikagarriak diren legeak, arauak eta estandarrak identifikatu"]},
+  {"kodea": "ZAA", "irizpidea": "Erantzukizun penala: segurtasun-plana (ZAA 3)", "pisua": 5, "atazak": ["Erantzukizun penaleko eredua definitu (UNE 19601 / ISO 37001)", "Legeak eta arauak betetzeko segurtasun-plana garatu"]},
+  {"kodea": "ZAA", "irizpidea": "Erantzukizun penala: prozedurak (ZAA 3)", "pisua": 5, "atazak": ["Araudia betetzeko prozedurak definitu eta dokumentatu"]},
+  {"kodea": "ZAA", "irizpidea": "Datu pertsonalen babesa: legeria, aplikazioa eta prozedura (ZAA 4)", "pisua": 10, "atazak": ["Datuak babesteko neurriak eta DPO rola zehaztu"]},
+  {"kodea": "ZG/SGSI", "irizpidea": "SGSIa: arriskuak, erantzun-plana eta komunikazio-plana (ZG 2)", "pisua": 15, "atazak": ["Arrisku-kudeaketa: aktiboak, mehatxuak eta arriskuen balorazioa (probabilitatea x eragina)", "SGSI eta gorabeheren erantzun-plana (NIST zikloa) antolatu", "Komunikazio-plana osatu (barne/kanpo, AEPD 72 ordu)"]},
+  {"kodea": "ZG/SGSI", "irizpidea": "Gertakarien detekzioa automatizatzea (ZG 2)", "pisua": 15, "atazak": ["Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "Wazuh-en alerta automatikoak sortu eta gertakariak sailkatu"]},
+  {"kodea": "ZG/SGSI", "irizpidea": "Alerta automatikoak sortzea (ZG 3)", "pisua": 30, "atazak": ["Wazuh-en alerta automatikoak sortu eta gertakariak sailkatu"]}
+ ]
+};
