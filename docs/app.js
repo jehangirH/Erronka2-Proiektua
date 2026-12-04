@@ -119,7 +119,7 @@
         for (let k = 0; k < N; k++) put(el("div", "g-cell" + (isWe(k) ? " we" : "") + (isToday(k) ? " today" : "")), row, k + 2, k + 3);
         const c1 = Math.round((t.s - a.s) / DAY) + 2, c2 = Math.round((t.e - a.s) / DAY) + 3;
         const bar = el("div", `g-bar ${t.egoera}` + (t.mugarria ? " ms" : ""), t.mugarria ? "◆" : `${t.h}h`);
-        bar.title = `${t.zk} · ${t.izena}\n${range(t.s, t.e)} · ${t.h} h · ${t.kideak.join(", ")}\nEgoera: ${STATES[t.egoera]}`;
+        bar.title = `${t.zk} · ${t.izena}\n${range(t.s, t.e)} · ${t.h} h · ${t.arduraduna ? t.arduraduna + " (arduraduna)" + t.kideak.filter(k => k !== t.arduraduna).map(k => ", " + k).join("") : t.kideak.join(", ")}\nEgoera: ${STATES[t.egoera]}`;
         put(bar, row, c1, c2);
         row++;
       });
@@ -154,7 +154,12 @@
             <td><p class="t-n">${esc(t.izena)}</p><p class="t-d">${esc(t.azalpena)}</p></td>
             <td class="c-d">${range(t.s, t.e)}</td>
             <td class="c-h">${t.h} h</td>
-            <td class="c-w">${t.kideak.length === P.taldea.length ? "<span class=\"all\">Talde osoa</span>" : t.kideak.map(esc).join(", ")}</td>
+            <td class="c-w">${t.arduraduna
+              ? `<strong>${esc(t.arduraduna)}</strong> <span style="opacity:.7;font-size:.85em">(arduraduna)</span>` +
+                (t.kideak.some(k => k !== t.arduraduna)
+                  ? `<br><span style="opacity:.7;font-size:.85em">Laguntzaileak: ${t.kideak.filter(k => k !== t.arduraduna).map(esc).join(", ")}</span>`
+                  : "")
+              : t.kideak.length === P.taldea.length ? "<span class=\"all\">Talde osoa</span>" : t.kideak.map(esc).join(", ")}</td>
             <td class="c-s">${badge(t.egoera)}</td></tr>`;
         });
       });
