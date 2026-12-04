@@ -262,6 +262,40 @@
   fQ.addEventListener("input", drawTables);
   drawTables();
 
+  // ---------- Errubrika ----------
+  (function drawRubric() {
+    const RB = P.errubrika;
+    const box = $("#rubric");
+    if (!RB || !box) { const sec = $("#errubrika"); if (sec) sec.hidden = true; return; }
+    const byName = new Map(ALL.map(t => [t.izena, t]));
+    const fP = x => "% " + String(Math.round(x * 100) / 100).replace(".", ",");
+    const st = ts => ts.length && ts.every(t => t.egoera === "eginda") ? "eginda" : ts.some(t => t.egoera !== "egiteke") ? "egiten" : "egiteke";
+    const LBL = { eginda: "Landuta", egiten: "Lantzen", egiteke: "Planifikatuta" };
+    const kodeak = Object.keys(RB.pisuak);
+    let nCrit = 0, nLinked = 0, nDone = 0;
+    box.innerHTML = kodeak.map(k => {
+      const rs = RB.irizpideak.filter(r => r.kodea === k);
+      const tot = sum(rs, r => r.pisua);
+      let done = 0;
+      const rows = rs.map(r => {
+        const ts = r.atazak.map(n => byName.get(n)).filter(Boolean);
+        const s = st(ts);
+        nCrit++; if (ts.length) nLinked++; if (s === "eginda") { nDone++; done += r.pisua; }
+        return `<li>
+          <p class="rb-n">${esc(r.irizpidea)}</p><p class="rb-p">${fP(r.pisua)}</p>
+          <p class="rb-t">${ts.map(t => `<span class="tk ${t.egoera}" title="${esc(t.izena)} (${STATES[t.egoera]})">${t.zk}</span>`).join("")}<span class="rb-st">${LBL[s]}</span></p>
+        </li>`;
+      }).join("");
+      return `<article class="panel rb">
+        <header class="rb-h"><span class="code">${esc(k)}</span><div><h3>${esc(P.moduluak[k] || k)}</h3><p>${rs.length} irizpide</p></div>
+          <p class="rb-w"><b>${fP(RB.pisuak[k])}</b>ikasgaiko notan</p></header>
+        <div class="rb-prog" title="Landutako pisua: ${fP(done)} / ${fP(tot)}"><i style="width:${tot ? done / tot * 100 : 0}%"></i></div>
+        <ul>${rows}</ul>
+      </article>`;
+    }).join("");
+    $("#rb-sum").innerHTML = `<p><b>${nCrit}</b>irizpide</p><p><b>${nLinked}</b>ataza bati edo gehiagori lotuta</p><p><b>${nDone}</b>landuta</p>`;
+  })();
+
   // ---------- Taldea ----------
   (function drawTeam() {
     const share = t => t.h / t.kideak.length;
