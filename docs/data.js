@@ -117,7 +117,7 @@ window.PLAN = {
    "id": "2.2",
    "izena": "2. atala",
    "azpititulua": "IT/OT, web segurua eta monitorizazioa",
-   "helburua": "Monitorizazioa (Wazuh SIEM, gutxienez 5 iturri) gehitu, konektibitate-probak eta konfigurazioen kopiak bertsionatu, ingurune industriala (PLC + HMI) segmentatu eta modu seguruan atzitu, PHP salerosketa-webgune segurua garatu eta hedatu, eta compliance eredua eta OT gorabeheren kudeaketa landu.",
+   "helburua": "Monitorizazioa (Wazuh SIEM, gutxienez 5 iturri) gehitu, konektibitate-probak eta konfigurazioen kopiak bertsionatu, ingurune industriala (PLC + HMI) segmentatu eta modu seguruan atzitu, PHP salerosketa-webgune segurua garatu eta hedatu, eta compliance eredua eta SIEM bidezko gorabeheren detekzioa eta alertak landu.",
    "hasiera": "2026-12-03",
    "amaiera": "2026-12-16",
    "blokeak": [
@@ -162,7 +162,7 @@ window.PLAN = {
      "kodea": "ZG/SGSI",
      "izenburua": "Zibersegurtasun-gorabeherak eta SGSI",
      "atazak": [
-      {"izena": "OT gertaera bat simulatu eta ikerketa/zuzenketa dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 3, "kideak": [ "Uday", "Ayub" ], "egoera": "egiteke", "azalpena": "OT inguruneko gorabehera bat simulatu, eta ikerketa eta zuzenketa-urratsak dokumentatu."}
+      {"izena": "Wazuh-en alerta automatikoak sortu eta gertakariak sailkatu", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 3, "kideak": [ "Uday", "Ayub" ], "egoera": "egiteke", "azalpena": "Iturri ezberdinetako gertakariak Wazuh-en sailkatu eta grafikoki erakutsi, eta alerta automatiko bat baino gehiago sortu, pentestingeko emaitzekin eta gerta daitezkeen erasoekin lotuta. ZG 2 · ZG 3."}
      ]
     },
     {
