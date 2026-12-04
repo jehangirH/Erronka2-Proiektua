@@ -42,11 +42,11 @@ window.PLAN = {
      "kodea": "SSG",
      "izenburua": "Sareak eta sistemak gotortzea",
      "atazak": [
-      {"izena": "Sare-eskema diseinatu: VLANak, azpisareak (VLSM), DMZ eta helbideratzea", "hasi": "2026-10-27", "buka": "2026-10-28", "h": 5, "kideak": [ "Uday", "Ayub" ], "egoera": "egiten", "azalpena": "Sarearen topologia logikoa definitu: VLANak, VLSM bidezko azpisareak, DMZ eremua eta IP helbideratze-plana."},
+      {"izena": "Sare-eskema diseinatu: VLANak, azpisareak (VLSM), DMZ eta helbideratzea", "hasi": "2026-10-27", "buka": "2026-10-28", "h": 5, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "Sarearen topologia logikoa definitu: VLANak, VLSM bidezko azpisareak, DMZ eremua eta IP helbideratze-plana."},
       {"izena": "Suebaki perimetrala (pfSense) instalatu eta iragazki-arauak (default deny) konfiguratu", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 6, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "pfSense perimetroko suebaki gisa jarri: dena ukatzen duen politika lehenetsia eta beharrezko trafikoa soilik baimentzen duten arauak."},
       {"izena": "VLANak, ACLak eta port-security switch-etan konfiguratu", "hasi": "2026-10-30", "buka": "2026-11-03", "h": 5, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "Switch-etan VLANak sortu, ACLak aplikatu eta port-security bidez baimendu gabeko gailuak blokeatu."},
-      {"izena": "Active Directory domeinua, GPOak eta 802.1X/RADIUS + MFA ezarri", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 6, "kideak": [ "Uday", "Ayub" ], "egoera": "egiten", "azalpena": "Domeinua muntatu, segurtasun-politikak GPO bidez zabaldu eta sarbidea 802.1X/RADIUS eta MFA bidez babestu."},
-      {"izena": "Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 3, "kideak": [ "Uday" ], "egoera": "egiten", "azalpena": "Bi kokapenen artean site-to-site tunel zifratua konfiguratu."},
+      {"izena": "Active Directory domeinua, GPOak eta 802.1X/RADIUS + MFA ezarri", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 6, "kideak": [ "Uday", "Ayub" ], "egoera": "eginda", "azalpena": "Domeinua muntatu, segurtasun-politikak GPO bidez zabaldu eta sarbidea 802.1X/RADIUS eta MFA bidez babestu."},
+      {"izena": "Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 3, "kideak": [ "Uday" ], "egoera": "eginda", "azalpena": "Bi kokapenen artean site-to-site tunel zifratua konfiguratu."},
       {"izena": "3-2-1 babeskopiak eta zerbitzari zaharra babeskopia-biltegi gisa gotortu", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 3, "kideak": [ "Uday" ], "egoera": "eginda", "azalpena": "3-2-1 estrategia ezarri (3 kopia, 2 euskarri, 1 kanpoan) eta zerbitzari zaharra babeskopia-biltegi gotortu gisa berrerabili."}
      ]
     },
@@ -108,7 +108,7 @@ window.PLAN = {
      "kodea": "AURK",
      "izenburua": "Entrega eta aurkezpena",
      "atazak": [
-      {"izena": "1. atalaren entrega eta aurkezpena", "hasi": "2026-11-13", "buka": "2026-11-13", "h": 3, "kideak": [ "Jehangir", "Uday", "Amaia", "Ayub" ], "egoera": "egiteke", "azalpena": "1. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
+      {"izena": "1. atalaren entrega eta aurkezpena", "hasi": "2026-11-13", "buka": "2026-11-13", "h": 3, "kideak": [ "Jehangir", "Uday", "Amaia", "Ayub" ], "egoera": "eginda", "azalpena": "1. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
      ]
     }
    ]
