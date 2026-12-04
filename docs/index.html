@@ -4,20 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erronka 2 · Planifikazioa — Zubizarreta gailetak</title>
-<meta name="description" content="Erronka 2 (Egiturak indartzen) proiektuaren planifikazioa: atalak, kronograma, atazak eta taldearen ardurak.">
+<meta name="description" content="Erronka 2 (Egiturak indartzen) proiektuaren planifikazioa: atalak, kronograma, atazak, taldearen ardurak eta dokumentuak.">
+<meta name="theme-color" content="#1E3557">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%231e3a8a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D99A2B'/%3E%3Cpath d='M16 7 9 10v5c0 4.6 3 8.2 7 9.3 4-1.1 7-4.7 7-9.3v-5z' fill='%231E3557'/%3E%3C/svg%3E">
 </head>
 <body>
+<a class="skip" href="#edukia">Joan edukira</a>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#">Erronka 2 <span>· Planifikazioa</span></a>
-    <nav aria-label="Atalak">
-      <a href="#laburpena">Laburpena</a>
+<header class="topbar">
+  <div class="wrap bar-in">
+    <a class="logo" href="#hasiera" aria-label="Erronka 2 — hasiera">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" class="lg-b"/><circle cx="9" cy="11" r="1.4" class="lg-d"/><circle cx="23" cy="10" r="1.4" class="lg-d"/><circle cx="24" cy="21" r="1.4" class="lg-d"/><circle cx="8" cy="22" r="1.4" class="lg-d"/><path d="M16 8.5 10.5 11v4.2c0 3.8 2.4 6.7 5.5 7.6 3.1-.9 5.5-3.8 5.5-7.6V11z" class="lg-s"/></svg>
+      <span>Erronka 2</span>
+    </a>
+    <nav id="nav" aria-label="Orriaren atalak">
+      <a href="#laburpena">Atalak</a>
+      <a href="#orain">Orain</a>
       <a href="#kronograma">Kronograma</a>
       <a href="#atazak">Atazak</a>
       <a href="#taldea">Taldea</a>
@@ -27,93 +33,110 @@
   </div>
 </header>
 
-<section class="intro">
+<section class="hero" id="hasiera">
   <div class="wrap">
-    <p class="eyebrow" id="i-ikastaroa"></p>
-    <h1>Erronka 2 — Egiturak indartzen</h1>
-    <p class="lead">Zubizarreta gailetak enpresaren azpiegitura gotortzeko proiektuaren planifikazioa. Orri honek erakusten du <strong>zer</strong> egingo den, <strong>noiz</strong>, <strong>nork</strong> eta ataza bakoitza <strong>zein egoeratan</strong> dagoen.</p>
-    <dl class="meta">
-      <div><dt>Enpresa</dt><dd id="i-enpresa"></dd></div>
-      <div><dt>Taldea</dt><dd id="i-taldea"></dd></div>
-      <div><dt>Epea</dt><dd id="i-epea"></dd></div>
-      <div><dt>Azken eguneratzea</dt><dd id="i-eguneratua"></dd></div>
-    </dl>
-    <ol class="howto">
-      <li><b>Laburpena</b> — atal bakoitzaren helburua eta aurrerapena.</li>
-      <li><b>Kronograma</b> — atazen datak, egunez egun.</li>
-      <li><b>Atazak</b> — zerrenda osoa: arduradunak, orduak eta egoera.</li>
-      <li><b>Dokumentuak</b> — entregatutako dokumentuak, irakasgaika.</li>
-    </ol>
+    <p class="course" id="i-ikastaroa"></p>
+    <h1>Egiturak indartzen</h1>
+    <p class="hero-sub">Zubizarreta gailetak enpresaren azpiegitura gotortzeko proiektuaren plangintza: zer egiten den, noiz, nork eta zein egoeratan dagoen.</p>
+    <div class="line" id="line" role="img"></div>
+    <dl class="facts" id="facts"></dl>
   </div>
 </section>
 
-<main>
+<main id="edukia">
   <section id="laburpena" class="sec">
     <div class="wrap">
-      <h2><span>1</span>Laburpena</h2>
-      <p class="sec-lead">Proiektua bi ataletan banatuta dago. Atal bakoitza aurkezpen batekin amaitzen da.</p>
+      <header class="sec-h">
+        <h2>Atalak</h2>
+        <p>Proiektuak bi atal ditu, eta bakoitza entrega eta aurkezpen batekin amaitzen da. Aurrerapena eginda dauden atazen orduekin kalkulatzen da.</p>
+      </header>
       <div class="phases" id="phases"></div>
-      <ul class="legend" id="legend-top"></ul>
     </div>
   </section>
 
-  <section id="kronograma" class="sec alt">
+  <section id="orain" class="sec tint">
     <div class="wrap">
-      <h2><span>2</span>Kronograma</h2>
-      <p class="sec-lead">Barra bakoitza ataza bat da: hasiera-egunetik bukaera-egunera. Barraren koloreak egoera adierazten du eta barnean ordu estimatuak agertzen dira. Asteburuak kolore beix argiz daude.</p>
-      <div class="tabs" role="tablist" id="g-tabs"></div>
-      <div class="card gantt-wrap"><div class="gantt" id="gantt"></div></div>
-      <p class="hint">Mugikorrean, mugitu taula horizontalki. Pasatu sagua barra baten gainetik xehetasunak ikusteko.</p>
+      <header class="sec-h">
+        <h2>Orain eta hurrengo egunetan</h2>
+        <p id="orain-lead">Gaurko egunaren arabera: bukatu gabe eta epez kanpo dauden atazak, martxan daudenak eta datozen zazpi egunetan hasten direnak.</p>
+      </header>
+      <div class="now-grid" id="now"></div>
     </div>
   </section>
 
-  <section id="atazak" class="sec">
+  <section id="kronograma" class="sec">
     <div class="wrap">
-      <h2><span>3</span>Atazen zerrenda</h2>
-      <p class="sec-lead">Ataza guztiak, atalka eta lan-ildoka (ikastaroko moduluka) taldekatuta. Zenbakiak (adib. <b>1.07</b>) kronogramako berberak dira.</p>
-      <div class="filters no-print">
-        <label>Kidea <select id="f-kidea"><option value="">Guztiak</option></select></label>
-        <label>Egoera <select id="f-egoera"><option value="">Guztiak</option></select></label>
-        <span id="f-count"></span>
+      <header class="sec-h">
+        <h2>Kronograma</h2>
+        <p>Barra bakoitza ataza bat da, hasiera-egunetik bukaera-egunera, eta barruan ordu estimatuak ditu. Asteburuak ilunago daude eta gaurko eguna urre-kolorez nabarmentzen da.</p>
+      </header>
+      <div class="g-head">
+        <div class="tabs" role="tablist" id="g-tabs"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div class="panel gantt-wrap"><div class="gantt" id="gantt"></div></div>
+      <p class="hint">Pasatu sagua barra baten gainetik xehetasunak ikusteko. Mugikorrean, mugitu kronograma horizontalki.</p>
+    </div>
+  </section>
+
+  <section id="atazak" class="sec tint">
+    <div class="wrap">
+      <header class="sec-h">
+        <h2>Atazak</h2>
+        <p>Ataza guztiak, atalka eta irakasgaika taldekatuta. Zenbakiak (adib. 2.05) kronogramako berberak dira.</p>
+      </header>
+      <div class="tools no-print">
+        <label class="search"><span class="sr">Bilatu</span><input type="search" id="f-q" placeholder="Bilatu ataza bat…" autocomplete="off"></label>
+        <div class="chips" id="f-kidea" role="group" aria-label="Kidea"></div>
+        <label class="sel"><span>Egoera</span><select id="f-egoera"><option value="">Guztiak</option></select></label>
+        <label class="sel"><span>Irakasgaia</span><select id="f-kodea"><option value="">Guztiak</option></select></label>
+        <p class="count" id="f-count" aria-live="polite"></p>
       </div>
       <div id="tables"></div>
     </div>
   </section>
 
-  <section id="taldea" class="sec alt">
+  <section id="taldea" class="sec">
     <div class="wrap">
-      <h2><span>4</span>Taldea eta ardurak</h2>
-      <p class="sec-lead">Lan-karga lau kideen artean orekatuta dago: bakoitzak orduen % 23–26 artean hartzen du. Talde-atazetan, orduak parte hartzen duten kideen artean banatzen dira (adibidez, 4 h eta 2 kide → 2 h bakoitzari).</p>
-      <div class="card table-wrap"><table class="team" id="team"></table></div>
+      <header class="sec-h">
+        <h2>Taldea eta lan-karga</h2>
+        <p>Talde-atazetan orduak parte hartzen duten kideen artean berdin banatzen dira: 4 h eta 2 kide badira, 2 h bakoitzari.</p>
+      </header>
+      <div class="team" id="team"></div>
     </div>
   </section>
 
-  <section id="dokumentuak" class="sec">
+  <section id="dokumentuak" class="sec tint">
     <div class="wrap">
-      <h2><span>5</span>Dokumentuak</h2>
-      <p class="sec-lead">Proiektuan sortutako dokumentuak, irakasgaika (ikastaroko moduluka) antolatuta. Irakasgai bakoitzak bere esteka du: hautatu fitxa bat edo erabili «Esteka kopiatu». Dokumentu guztiek diseinu bera eta aurkibidea dituzte; deskargatu Word fitxategia edo ireki fitxako aurkibidea atal nagusiak ikusteko.</p>
+      <header class="sec-h">
+        <h2>Dokumentuak</h2>
+        <p>Proiektuan sortutako dokumentuak, irakasgaika. Irakasgai bakoitzak bere esteka du; dokumentu bakoitza deskarga daiteke eta bere aurkibidea ireki daiteke hemen bertan.</p>
+      </header>
       <div id="docs"></div>
     </div>
   </section>
 
-  <section id="oharrak" class="sec alt">
+  <section id="oharrak" class="sec">
     <div class="wrap">
-      <h2><span>6</span>Oharrak</h2>
+      <header class="sec-h">
+        <h2>Oharrak</h2>
+      </header>
       <div class="notes">
-        <div class="card pad">
-          <h3>Lan-ildoen kodeak</h3>
+        <div class="panel pad">
+          <h3>Irakasgaien kodeak</h3>
           <dl class="codes" id="codes"></dl>
         </div>
-        <div class="card pad">
+        <div class="panel pad">
           <h3>Egoerak</h3>
           <dl class="codes">
             <div><dt><span class="badge eginda">Eginda</span></dt><dd>Ataza amaituta dago.</dd></div>
             <div><dt><span class="badge egiten">Egiten</span></dt><dd>Ataza martxan dago.</dd></div>
             <div><dt><span class="badge egiteke">Egiteke</span></dt><dd>Ataza oraindik hasi gabe dago.</dd></div>
+            <div><dt><span class="late-tag">Epez kanpo</span></dt><dd>Bukaera-data pasatu da eta ataza ez dago eginda.</dd></div>
           </dl>
           <h3 class="mt">Plangintzaren irizpideak</h3>
           <ul class="plain">
-            <li>Ataza bakoitza ikastaroko modulu bati lotuta dago, ebaluazioa errazteko.</li>
+            <li>Ataza bakoitza ikastaroko irakasgai bati lotuta dago, ebaluazioa errazteko.</li>
             <li>Lehenik diseinua eta oinarriak, gero inplementazioa, eta azkenik probak, txostenak eta aurkezpena.</li>
             <li>Egoerak taldeak eguneratzen ditu lana aurrera doan heinean.</li>
             <li>Iturri-datuak: <code id="iturria"></code></li>
@@ -126,8 +149,8 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><b>Erronka 2 — Egiturak indartzen</b> · Zubizarreta gailetak</p>
-    <p>Jehangir · Uday · Amaia · Ayub — UNI Eibar-Ermua, 2026</p>
+    <p><b>Erronka 2 — Egiturak indartzen</b><br>Zubizarreta gailetak</p>
+    <p>Jehangir, Uday, Amaia eta Ayub<br>UNI Eibar-Ermua, 2026</p>
   </div>
 </footer>
 
