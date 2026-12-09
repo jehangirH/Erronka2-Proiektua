@@ -1,0 +1,2 @@
+# Shell scriptak beti LF amaierekin (Windows-en CRLF-rekin ez dira Linux kontenedoreetan exekutatzen)
+*.sh text eol=lf

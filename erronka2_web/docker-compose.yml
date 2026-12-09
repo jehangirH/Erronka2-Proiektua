@@ -1,17 +1,25 @@
 services:
   nginx:
-    image: nginx:1.28-alpine
+    build: ./nginx
     container_name: erronka2_nginx
     ports:
       - "${WEB_PORT:-8088}:80"
-      - "443:443"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      SSL_CN: ${SSL_CN:-localhost}
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      # Zerbitzariko ziurtagiria eta gako pribatua
-      - ${SSL_CERT:-./nginx/ssl/erronka2.crt}:/etc/nginx/ssl/erronka2.crt:ro
-      - ${SSL_KEY:-./nginx/ssl/erronka2.key}:/etc/nginx/ssl/erronka2.key:ro
+      # Zerbitzariko ziurtagiria eta gako pribatua (erronka2.crt eta erronka2.key).
+      # Ez badaude, nginx-ek auto-sinatutako bat sortzen du abiaraztean (nginx/05-ziurtagiria.sh)
+      - ${SSL_DIR:-./nginx/ssl}:/etc/nginx/ssl
+    healthcheck:
+      test: ["CMD", "curl", "-fsk", "-o", "/dev/null", "https://127.0.0.1/logo.svg"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     depends_on:
-      - web
+      web:
+        condition: service_healthy
     restart: unless-stopped
 
   web:
@@ -27,6 +35,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      # index.php-k datu-basera konektatzen da: 500 itzultzen badu, kontenedorea ez dago osasuntsu
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/index.php"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
   db:
