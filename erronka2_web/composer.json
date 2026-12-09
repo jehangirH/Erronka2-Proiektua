@@ -1,0 +1,25 @@
+{
+    "name": "zubizarreta/erronka2-web",
+    "description": "Zubizarreta Gailetak: gaileten katalogoa eta denda (PHP + MariaDB)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "ext-mysqli": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "test": "phpunit"
+    }
+}

@@ -1,2 +1,4 @@
 .idea/
 nginx/ssl/
+vendor/
+.phpunit.cache/

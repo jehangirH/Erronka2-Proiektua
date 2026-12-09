@@ -1,0 +1,144 @@
+name: erronka2_web CI/CD
+
+# Webgunearen pipeline-a (erronka2_web/ karpeta bakarrik):
+#   1. Kalitatea      → composer validate/audit, PHP sintaxia, PHPStan eta PHPUnit (PHP 8.3 eta 8.4)
+#   2. Kontenedoreak  → docker compose eraiki eta abiarazi (nginx + web + db) eta integrazio-probak
+#   3. Paketea        → main-en: hedatzeko paketea sortu (garapen-fitxategirik gabe)
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+    paths:
+      - 'erronka2_web/**'
+      - '.github/workflows/erronka2_web.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'erronka2_web/**'
+      - '.github/workflows/erronka2_web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Adar berean push berri bat egiten bada, aurreko exekuzioa bertan behera utzi
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: erronka2_web
+
+jobs:
+  kalitatea:
+    name: Kalitatea eta proba unitarioak (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP ${{ matrix.php }} prestatu
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, fileinfo
+          coverage: none
+          tools: composer:v2
+
+      - name: Composer cachea
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.php }}-${{ hashFiles('erronka2_web/composer.lock') }}
+
+      - name: composer.json balidatu
+        run: composer validate --strict
+
+      - name: Mendekotasunak instalatu
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Mendekotasunen ahuleziak (composer audit)
+        run: composer audit
+
+      - name: PHP sintaxia (php -l)
+        run: composer lint
+
+      - name: Analisi estatikoa (PHPStan)
+        run: composer analyse -- --error-format=github
+
+      - name: Proba unitarioak (PHPUnit)
+        run: vendor/bin/phpunit --testdox --log-junit phpunit-${{ matrix.php }}.xml
+
+      - name: Proben emaitzak gorde
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-php${{ matrix.php }}
+          path: erronka2_web/phpunit-${{ matrix.php }}.xml
+          if-no-files-found: ignore
+
+  kontenedoreak:
+    name: Kontenedoreak eta integrazio-probak
+    runs-on: ubuntu-latest
+    needs: kalitatea
+    env:
+      HTTPS_PORT: 443
+      WEB_PORT: 8088
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scriptak egiaztatu (ShellCheck)
+        run: shellcheck -S warning tests/smoke.sh nginx/05-ziurtagiria.sh
+
+      - name: Exekuzio honetarako ausazko pasahitzak sortu
+        run: |
+          for v in DB_PASS DB_ROOT_PASS; do
+            p=$(openssl rand -hex 24)
+            echo "::add-mask::$p"
+            echo "$v=$p" >> "$GITHUB_ENV"
+          done
+
+      - name: docker-compose.yml balidatu
+        run: docker compose config --quiet
+
+      - name: Irudiak eraiki eta zerbitzuak abiarazi (osasuntsu egon arte)
+        run: docker compose up -d --build --wait --wait-timeout 180
+
+      - name: Integrazio-probak (HTTPS, goiburuak, babestutako fitxategiak, saioa, SQLi, XSS, CSRF)
+        run: bash tests/smoke.sh
+
+      - name: Kontenedoreen egoera eta logak
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs --no-color --tail 100
+
+      - name: Zerbitzuak gelditu eta garbitu
+        if: always()
+        run: docker compose down -v
+
+  paketea:
+    name: Hedatzeko paketea
+    runs-on: ubuntu-latest
+    needs: [kalitatea, kontenedoreak]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Paketea sortu (probak, txostenak eta garapen-fitxategiak kanpoan)
+        run: |
+          mkdir -p ../dist
+          tar --exclude='./tests' --exclude='./vendor' --exclude='./.phpunit.cache' \
+              --exclude='./nginx/ssl' --exclude='*.docx' \
+              --exclude='./composer.*' --exclude='./phpunit.xml' --exclude='./phpstan.neon' \
+              -czf "../dist/erronka2_web-${GITHUB_SHA::7}.tar.gz" .
+          ls -lh ../dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erronka2_web-${{ github.sha }}
+          path: dist/*.tar.gz
+          retention-days: 30

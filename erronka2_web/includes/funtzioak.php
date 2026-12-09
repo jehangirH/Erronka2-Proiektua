@@ -37,6 +37,7 @@ function prezioa($n) {
     return number_format((float)$n, 2, ',', '.') . "\u{00A0}€"; // Zuriune zatiezina: € ez da lerro berrira pasatzen
 }
 
+/** @return never */
 function birbideratu($url = 'index.php') {
     while (ob_get_level()) {
         ob_end_clean();

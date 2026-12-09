@@ -1,0 +1,18 @@
+# Analisi estatikoa (PHPStan). CI/CD pipeline-ak exekutatzen du.
+parameters:
+    level: 5
+    paths:
+        - index.php
+        - conf.php
+        - includes
+        - tests
+    bootstrapFiles:
+        - tests/phpstan-bootstrap.php
+    ignoreErrors:
+        # index.php-k conf.php eta includes/*.php fitxategiak include() bidez kargatzen ditu:
+        # $conx, $enpresa, $mysql_* ... aldagaiak fitxategi horien artean partekatzen dira.
+        -
+            identifier: variable.undefined
+            paths:
+                - index.php
+                - includes/*
