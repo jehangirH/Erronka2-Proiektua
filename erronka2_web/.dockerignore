@@ -1,0 +1,3 @@
+# Dockerfile-k ez du fitxategirik kopiatzen (kodea bolumen gisa muntatzen da):
+# eraikuntza-testuinguruan ez bidali ezer (txostenak, vendor/, gakoak...).
+*
