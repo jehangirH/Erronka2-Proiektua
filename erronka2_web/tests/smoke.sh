@@ -60,7 +60,7 @@ egiaztatu "nginx-en bertsioa ezkutatuta"      bash -c "! grep -qiE '^server: ngi
 egiaztatu "Saio-cookie-a HttpOnly eta Secure" bash -c "grep -i '^set-cookie: PHPSESSID' <<<\"\$0\" | grep -i httponly | grep -qi secure" "$G"
 
 echo "== Fitxategi babestuak =="
-for f in conf.php Dockerfile docker-compose.yml composer.json phpunit.xml .gitignore; do
+for f in conf.php Dockerfile docker-compose.yml composer.json phpunit.xml .gitignore .env .env.adibidea instalatu.sh; do
     egiaztatu "/$f ukatuta (403)" test "$(kodea "$HTTPS/$f")" = 403
 done
 for f in includes/funtzioak.php db/01-bdweb.sql nginx/default.conf nginx/ssl/erronka2.key tests/smoke.sh vendor/autoload.php .git/config; do

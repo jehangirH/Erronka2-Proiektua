@@ -1,4 +1,31 @@
-.idea/
+# --- Sekretuak: inoiz ez igo GitHub-era ---
+# Pasahitzak (instalatu.sh-k sortzen du .env.adibidea-tik)
+.env
+.env.*
+!.env.adibidea
+# Zerbitzariko ziurtagiria eta gako pribatua (nginx-ek sortzen ditu)
 nginx/ssl/
+
+# --- Instalatu edo exekutatzean sortzen dena ---
+# Composer-en mendekotasunak (instalatu.sh / composer install)
 vendor/
+# PHPUnit-en cachea eta emaitzak
 .phpunit.cache/
+phpunit-*.xml
+# Hedatzeko paketeak, logak eta babeskopiak
+dist/
+*.tar.gz
+*.zip
+*.log
+babeskopiak/
+
+# --- Editoreak eta sistema eragilea ---
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+# Word-ek dokumentu bat irekita dagoen bitartean sortzen dituen fitxategiak
+~$*

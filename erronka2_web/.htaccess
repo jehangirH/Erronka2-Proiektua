@@ -5,6 +5,6 @@ SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
 
 # Webgunearen parte ez diren fitxategiak ezkutatu
 RedirectMatch 404 /(\.idea|\.git|db|keepassxc|includes|nginx|tests|vendor|\.phpunit\.cache)(/|$)
-<FilesMatch "^(Dockerfile|docker-compose\.yml|composer\.(json|lock)|phpunit\.xml|phpstan\.neon|\.dockerignore|conf\.php|.*\.sql|.*\.md|.*\.html?|.*\.docx|\.gitignore)$">
+<FilesMatch "^(Dockerfile|docker-compose\.yml|composer\.(json|lock)|phpunit\.xml|phpstan\.neon|\.dockerignore|conf\.php|.*\.sql|.*\.sh|.*\.md|.*\.html?|.*\.docx|\.env.*|\.git(ignore|attributes))$">
     Require all denied
 </FilesMatch>
