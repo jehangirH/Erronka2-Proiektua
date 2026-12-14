@@ -6,7 +6,7 @@ window.PLAN = {
  "proiektua": "Erronka 2 — Egiturak indartzen",
  "enpresa": "Zubizarreta gailetak",
  "ikastaroa": "Zibersegurtasuneko espezializazio-ikastaroa · UNI Eibar-Ermua",
- "eguneratua": "2026-12-04",
+ "eguneratua": "2026-12-14",
  "iturria": "Zubizarreta_Erronka2_Planifikazioa_v2.xlsx + Errubrika_Ziber_E2_26-27_T4.xlsx",
  "taldea": ["Jehangir", "Uday", "Amaia", "Ayub"],
  "moduluak": {
@@ -155,14 +155,14 @@ window.PLAN = {
      "izenburua": "Ekoizpen seguruan jartzea — PHP salerosketa-webgunea",
      "atazak": [
       {"izena": "Datu-basearen egitura diseinatu (erabiltzaileak, produktuak, kategoriak, eskaerak, ordainketak)", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 3, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "Datu-basearen eredua diseinatu: erabiltzaileak, produktuak, kategoriak, eskaerak eta ordainketak."},
-       {"izena": "GitHub errepositorioa eta lanerako branch-ak prestatu", "hasi": "2026-12-04", "buka": "2026-12-04", "h": 1, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "Webgunearen errepositorioa GitHub-en sortu eta lanerako branch-ak (main, develop, feature) eta talde-lanaren fluxua prestatu. ESJ 8 · %1,25."},
+       {"izena": "Bertsio-kontrola: GitHub errepositorioa, branch-ak (main, develop, feature) eta pull request-ak", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 1, "kideak": ["Jehangir"], "egoera": "eginda", "azalpena": "Webgunearen aldaketak Git eta GitHub bidez kudeatu: main, develop eta feature/ci-cd branch-ak, feature-tik develop-era eta main-era --no-ff merge-ak, #1 pull request-a eta sekretuak (.env, ziurtagiriak) .gitignore bidez kanpoan. ESJ 8 · %1,25."},
       {"izena": "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)", "hasi": "2026-12-04", "buka": "2026-12-11", "h": 10, "kideak": [ "Jehangir", "Uday" ], "egoera": "egiteke", "azalpena": "Salerosketa-webgunea garatu: produktu-katalogoa, erosketa-saskia eta eskaeren kudeaketa."},
       {"izena": "Rolak eta baimenak garatu (bezeroa, banatzailea, admin)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 4, "kideak": [ "Uday" ], "egoera": "egiteke", "azalpena": "Erabiltzaile-rolak (bezeroa, banatzailea, admin) eta bakoitzaren baimenak inplementatu."},
       {"izena": "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 6, "kideak": [ "Jehangir" ], "egoera": "egiteke", "azalpena": "Kontsulta prestatuak (PDO), pasahitzen hash-a Argon2id-ekin eta CSRF eta XSS erasoen aurkako babesa ezarri. Saioak kasu guztietan babestu (cookie seguruak, saio-IDa berritu, iraungitzea). ESJ 6 · %10."},
-      {"izena": "GitHub Actions CI/CD workflow-a konfiguratu (PHPStan, PHPUnit, deploy)", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 4, "kideak": ["Jehangir"], "egoera": "egiteke", "azalpena": "GitHub Actions bidez analisi estatikoa (PHPStan), probak (PHPUnit) eta hedapena automatizatu."},
+      {"izena": "CI/CD pipeline-a GitHub Actions-ekin sortu (PHPStan, PHPUnit, kontenedoreen probak eta paketea)", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 4, "kideak": ["Jehangir"], "egoera": "eginda", "azalpena": "GitHub Actions-en hiru job katean: kalitatea eta 23 proba unitario (PHP 8.3 eta 8.4, composer audit, PHPStan, PHPUnit), kontenedoreak eraiki eta 45 integrazio-proba, eta main-en hedatzeko paketea. ESJ 8 · %1,25."},
        {"izena": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua", "hasi": "2026-12-07", "buka": "2026-12-11", "h": 6, "kideak": ["Jehangir", "Amaia"], "egoera": "egiteke", "azalpena": "Android aplikazioak behar dituen baimenak aztertu, erabaki eta inplementatu, eta datuak modu seguruan biltegiratzen direla bermatu (Keystore, datu enkriptatuak), probekin. ESJ 7 · %30."},
        {"izena": "Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu", "hasi": "2026-12-07", "buka": "2026-12-08", "h": 2, "kideak": ["Amaia"], "egoera": "egiteke", "azalpena": "Aplikazioen segurtasun-maila zehaztu, eraso-bektore ohikoenak eta haien arriskuak identifikatu, eta ahulezien zerrenda osoa eta azaldua egin. ESJ 4 · ESJ 5."},
-       {"izena": "Webgunea eta zerbitzuak Docker kontenedoreetan hedatu", "hasi": "2026-12-11", "buka": "2026-12-12", "h": 2, "kideak": ["Ayub"], "egoera": "egiteke", "azalpena": "Webgunea eta behar diren zerbitzuak (datu-basea...) kontenedoreetan hedatu, docker-compose bidez, guztiak ondo konfiguratuta eta funtzionatzen. ESJ 8 · %1,25."}
+       {"izena": "Webgunea eta zerbitzuak Docker kontenedoreetan hedatu", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 2, "kideak": ["Ayub"], "egoera": "eginda", "azalpena": "Webgunea eta zerbitzuak hiru kontenedoretan hedatu Docker Compose bidez (nginx, PHP + Apache eta MariaDB): healthcheck-ak eta abiarazte-ordena, TLS ziurtagiria automatikoki eta db eta web sare barnean isolatuta. ESJ 8 · %1,25."}
      ]
     },
      {
@@ -258,9 +258,9 @@ window.PLAN.errubrika = {
   {"kodea": "ESJ", "irizpidea": "Ahulezien zerrenda (ESJ 5)", "pisua": 0.3, "atazak": ["Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu"]},
   {"kodea": "ESJ", "irizpidea": "XSS, SQLi, pasahitzak eta saioak (ESJ 6)", "pisua": 10, "atazak": ["Webgunean erroreak bilatu, konpondu eta dokumentatu", "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa"]},
   {"kodea": "ESJ", "irizpidea": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua (ESJ 7)", "pisua": 30, "atazak": ["Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua"]},
-  {"kodea": "ESJ", "irizpidea": "Kontenedoreak (ESJ 8)", "pisua": 1.25, "atazak": ["Webgunea eta zerbitzuak Docker kontenedoreetan hedatu"]},
-  {"kodea": "ESJ", "irizpidea": "Bertsio-kontrola branch-ekin (ESJ 8)", "pisua": 1.25, "atazak": ["GitHub errepositorioa eta lanerako branch-ak prestatu", "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)"]},
-  {"kodea": "ESJ", "irizpidea": "CI/CD pipeline-a GitHub Actions-ekin (ESJ 8)", "pisua": 1.25, "atazak": ["GitHub Actions CI/CD workflow-a konfiguratu (PHPStan, PHPUnit, deploy)"]},
+  {"kodea": "ESJ", "irizpidea": "Kontenedoreak: webgunea eta beste zerbitzuak hedatu (ESJ 8)", "pisua": 1.25, "atazak": ["Webgunea eta zerbitzuak Docker kontenedoreetan hedatu"]},
+  {"kodea": "ESJ", "irizpidea": "Bertsio-kontrola: web-aldaketak eta talde-lana (ESJ 8)", "pisua": 1.25, "atazak": ["Bertsio-kontrola: GitHub errepositorioa, branch-ak (main, develop, feature) eta pull request-ak"]},
+  {"kodea": "ESJ", "irizpidea": "CI/CD pipeline-a (ESJ 8)", "pisua": 1.25, "atazak": ["CI/CD pipeline-a GitHub Actions-ekin sortu (PHPStan, PHPUnit, kontenedoreen probak eta paketea)"]},
   {"kodea": "OF", "irizpidea": "Datu-basera konexioa (OF 4)", "pisua": 5, "atazak": ["Python script-a: irudirik gabeko erabiltzaileak bilatu datu-basean (SELECT)"]},
   {"kodea": "OF", "irizpidea": "Emailak bidaltzea (OF 4)", "pisua": 5, "atazak": ["Emaila bidaltzeko automatizazioa (smtplib + STARTTLS) eta bidalketen erregistroa", "Errore-kudeaketa (try/except) eta logging gehitu"]},
   {"kodea": "OF", "irizpidea": "Atazaren exekuzio automatikoa (OF 4)", "pisua": 2, "atazak": ["Script-aren exekuzio automatikoa (cron) eta maiztasuna arrazoitu"]},
