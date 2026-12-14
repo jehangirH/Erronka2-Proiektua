@@ -471,7 +471,7 @@
     const txt = `// Erronka 2 · Planifikazioaren datuak
 // Orria eguneratzeko, fitxategi hau bakarrik aldatu behar da.
 // egoera: "eginda" | "egiten" | "egiteke"   ·   ap (aukerakoa): aurrerapena % 1-99 "egiten" dauden atazetan   ·   datak: "UUUU-HH-EE"
-// hk: kide bakoitzaren orduak atazan (egutegiko egun lektiboak; Amaia eta Ayub 6,5 h/egun, Jehangir eta Uday 5,5 h/egun). h = hk-ren batura.
+// hk: kide bakoitzaren orduak atazan (erronkako egunak; 30 min-ko atsedena kenduta, Amaia eta Ayub 6 h/egun, Jehangir eta Uday 5 h/egun). h = hk-ren batura.
 // Iturria: ${P.iturria}
 window.PLAN = {
 ${body}
