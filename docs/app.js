@@ -528,8 +528,15 @@ ${body}
   }
 
   // ---------- Taldea ----------
+  // Biribiltzea hondar handienaren metodoarekin: zatien batura beti totalaren berdina (% 100, 214 h...).
+  const fit = (xs, total, step) => {
+    const k = 1 / step, T = Math.round(total * k), raw = xs.map(x => x * k), fl = raw.map(Math.floor);
+    let rest = T - fl.reduce((a, b) => a + b, 0);
+    raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (rest > 0) { fl[i]++; rest--; } else if (rest < 0 && fl[i] > 0) { fl[i]--; rest++; } });
+    return fl.map(v => v / k);
+  };
   function drawTeam() {
-    const share = t => t.h / t.kideak.length;
+    const share = t => t.kideak.length ? t.h / t.kideak.length : 0;
     const grand = sum(ALL, t => t.h);
     const rows = TEAM.map(nm => {
       const mine = ALL.filter(t => t.kideak.includes(nm));
@@ -538,6 +545,17 @@ ${body}
       mine.filter(t => !["PLAN", "AURK"].includes(t.kodea)).forEach(t => byCode[t.kodea] = (byCode[t.kodea] || 0) + share(t));
       return { nm, mine, hh: sum(mine, share), byA, done: mine.filter(t => t.egoera === "eginda").length, codes: Object.entries(byCode).sort((x, y) => y[1] - x[1]) };
     });
+    // Erakusteko balioak: kideen orduak = guztira; atal bakoitzeko zutabea = atalaren orduak; ehunekoak = % 100
+    const hhR = fit(rows.map(r => r.hh), grand, 0.1);
+    const pctR = fit(rows.map(r => r.hh / grand * 100), 100, 1);
+    const colR = A.map((a, i) => i < A.length - 1 ? fit(rows.map(r => r.byA[i]), a.h, 0.1) : null);
+    rows.forEach((r, j) => {
+      r.hhR = hhR[j]; r.pctR = pctR[j];
+      r.byAR = A.map((a, i) => colR[i] ? colR[i][j] : 0);
+      if (A.length) r.byAR[A.length - 1] = Math.round((r.hhR - sum(r.byAR.slice(0, -1), x => x)) * 10) / 10;
+      const cv = fit(r.codes.map(c => c[1]), sum(r.codes, c => c[1]), 0.1);
+      r.codesR = r.codes.map((c, i) => [c[0], cv[i]]);
+    });
     const max = Math.max(...rows.map(r => r.hh));
     $("#team").innerHTML = `
       <ul class="legend t-leg">${A.map((a, i) => `<li><i class="dot a${i}"></i>${esc(a.izena)}</li>`).join("")}</ul>
@@ -545,13 +563,13 @@ ${body}
       <article class="mate">
         <div class="mate-id"><span class="av ${pc(r.nm)}" aria-hidden="true">${esc(r.nm.slice(0, 2))}</span><div><h3>${esc(r.nm)}</h3><p>${r.mine.length} ataza, ${r.done} eginda</p></div></div>
         <div class="mate-load">
-          <p class="mate-h"><b>${fH(r.hh)}</b><span>% ${Math.round(r.hh / grand * 100)}</span></p>
-          <div class="mate-bar" style="width:${r.hh / max * 100}%">${r.byA.map((x, i) => x ? `<i class="a${i}" style="flex:${x}" title="${esc(A[i].izena)}: ${fH(x)}"></i>` : "").join("")}</div>
-          <p class="mate-a">${r.byA.map((x, i) => `${esc(A[i].izena)}: ${fH(x)}`).join("<span> / </span>")}</p>
+          <p class="mate-h"><b>${fH(r.hhR)}</b><span>% ${r.pctR}</span></p>
+          <div class="mate-bar" style="width:${r.hh / max * 100}%">${r.byA.map((x, i) => x ? `<i class="a${i}" style="flex:${x}" title="${esc(A[i].izena)}: ${fH(r.byAR[i])}"></i>` : "").join("")}</div>
+          <p class="mate-a">${r.byAR.map((x, i) => `${esc(A[i].izena)}: ${fH(x)}`).join("<span> / </span>")}</p>
         </div>
-        <ul class="mate-tags" aria-label="Irakasgai nagusiak">${r.codes.map(([k, v]) => `<li title="${esc(P.moduluak[k] || k)}"><span class="code">${esc(k)}</span>${fH(v)}</li>`).join("")}</ul>
+        <ul class="mate-tags" aria-label="Irakasgai nagusiak">${r.codesR.map(([k, v]) => `<li title="${esc(P.moduluak[k] || k)}"><span class="code">${esc(k)}</span>${fH(v)}</li>`).join("")}</ul>
       </article>`).join("")}
-      <p class="team-foot">Guztira ${fH(grand)}. Batez beste ${fH(grand / TEAM.length)} kide bakoitzeko (% ${Math.round(100 / TEAM.length)}).</p>`;
+      <p class="team-foot">Guztira ${fH(grand)} (${A.map(a => `${esc(a.izena)}: ${fH(a.h)}`).join(", ")}). Batez beste ${fH(grand / TEAM.length)} kide bakoitzeko (% ${Math.round(100 / TEAM.length)}).</p>`;
   }
 
   // ---------- Erloju bizia ----------
