@@ -1,7 +1,7 @@
 // Erronka 2 · Planifikazioaren datuak
 // Orria eguneratzeko, fitxategi hau bakarrik aldatu behar da.
 // egoera: "eginda" | "egiten" | "egiteke"   ·   datak: "UUUU-HH-EE"
-// hk: kide bakoitzaren orduak atazan. Ikasturteko egutegiko egun lektiboak bakarrik (ez asteburuak, ez azaroak 2, ez abenduak 7-8);
+// hk: kide bakoitzaren orduak atazan. Erronkako egunak bakarrik (proiektuaren egutegia: urr. 23 proposamena, urr. 26 - aza. 13 eta abe. 3-16; ez asteburuak, ez azaroak 2, ez abenduak 7-8);
 //     egun bakoitzean kidearen orduak (Amaia eta Ayub 8:00-14:30 = 6,5 h; Jehangir eta Uday 8:00-13:30 = 5,5 h) egun horretako atazen artean banatzen dira. h = hk-ren batura.
 // Iturria: Zubizarreta_Erronka2_Planifikazioa_v2.xlsx + Errubrika_Ziber_E2_26-27_T4.xlsx
 window.PLAN = {
@@ -36,7 +36,7 @@ window.PLAN = {
      "izenburua": "Plangintza eta antolaketa",
      "atazak": [
       {"izena": "Proposamena prestatu eta aurkeztu", "hasi": "2026-10-23", "buka": "2026-10-23", "h": 24, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5.5, "Uday": 5.5, "Amaia": 6.5, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Enpresaren egoera aztertu eta segurtasun-proposamena prestatu eta aurkeztu."},
-      {"izena": "1. atalaren plangintza zehaztu eta lan-ildoak banatu", "hasi": "2026-10-26", "buka": "2026-10-26", "h": 21.5, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 3, "Uday": 5.5, "Amaia": 6.5, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Atazak, epeak eta arduradunak finkatu, eta lan-ildoak kideen artean banatu."}
+      {"izena": "1. atalaren plangintza zehaztu eta lan-ildoak banatu", "hasi": "2026-10-26", "buka": "2026-10-26", "h": 18, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 3, "Uday": 5.5, "Amaia": 3, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Atazak, epeak eta arduradunak finkatu, eta lan-ildoak kideen artean banatu."}
      ]
     },
     {
@@ -56,7 +56,7 @@ window.PLAN = {
      "kodea": "ESJ",
      "izenburua": "Webgunearen zuzenketa eta dokumentazioa",
      "atazak": [
-      {"izena": "Webgunean erroreak bilatu, konpondu eta dokumentatu", "hasi": "2026-10-24", "buka": "2026-10-30", "h": 16.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 16.5}, "egoera": "eginda", "azalpena": "Enpresaren webgunea berrikusi, akatsak eta segurtasun-arazoak zuzendu, eta aldaketak dokumentatu."}
+      {"izena": "Webgunean erroreak bilatu, konpondu eta dokumentatu", "hasi": "2026-10-24", "buka": "2026-10-30", "h": 34, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 16.5, "Amaia": 17.5}, "egoera": "eginda", "azalpena": "Enpresaren webgunea berrikusi, akatsak eta segurtasun-arazoak zuzendu, eta aldaketak dokumentatu."}
      ]
     },
     {
@@ -93,7 +93,7 @@ window.PLAN = {
      "kodea": "ZAA",
      "izenburua": "Zibersegurtasunaren arloko araudia",
      "atazak": [
-      {"izena": "Araudi aplikagarriak aztertu (RGPD, LOPDGDD, ISO 27001, IEC 62443)", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 34, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 8.5, "Uday": 5, "Amaia": 13, "Ayub": 7.5}, "egoera": "eginda", "azalpena": "Enpresari aplikatzen zaion araudia aztertu: datuen babesa, ISO/IEC 27001 eta industria-sistemetarako IEC 62443."},
+      {"izena": "Araudi aplikagarriak aztertu (RGPD, LOPDGDD, ISO 27001, IEC 62443)", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 28.5, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 8.5, "Uday": 5, "Amaia": 7.5, "Ayub": 7.5}, "egoera": "eginda", "azalpena": "Enpresari aplikatzen zaion araudia aztertu: datuen babesa, ISO/IEC 27001 eta industria-sistemetarako IEC 62443."},
       {"izena": "Datuak babesteko neurriak eta DPO rola zehaztu", "hasi": "2026-11-03", "buka": "2026-11-04", "h": 6.5, "kideak": ["Amaia"], "hk": {"Amaia": 6.5}, "egoera": "eginda", "azalpena": "Neurri tekniko eta antolakuntzakoak eta Datuak Babesteko Ordezkariaren (DPO) eginkizunak zehaztu."}
      ]
     },
@@ -101,7 +101,7 @@ window.PLAN = {
      "kodea": "ZG/SGSI",
      "izenburua": "Zibersegurtasun-gorabeherak eta SGSI",
      "atazak": [
-      {"izena": "Arrisku-kudeaketa: aktiboak, mehatxuak eta arriskuen balorazioa (probabilitatea x eragina)", "hasi": "2026-10-29", "buka": "2026-10-31", "h": 14, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 3, "Amaia": 6.5, "Ayub": 4.5}, "egoera": "eginda", "azalpena": "Aktiboak identifikatu, mehatxuak aztertu eta arriskua probabilitatea × eragina erabiliz baloratu."},
+      {"izena": "Arrisku-kudeaketa: aktiboak, mehatxuak eta arriskuen balorazioa (probabilitatea x eragina)", "hasi": "2026-10-29", "buka": "2026-10-31", "h": 12, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 3, "Amaia": 4.5, "Ayub": 4.5}, "egoera": "eginda", "azalpena": "Aktiboak identifikatu, mehatxuak aztertu eta arriskua probabilitatea × eragina erabiliz baloratu."},
       {"izena": "SGSI eta gorabeheren erantzun-plana (NIST zikloa) antolatu", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 14.5, "kideak": ["Uday", "Amaia"], "hk": {"Uday": 6.5, "Amaia": 8}, "egoera": "eginda", "azalpena": "SGSIa antolatu eta gorabeherei erantzuteko plana NIST zikloan oinarritu."},
       {"izena": "Komunikazio-plana osatu (barne/kanpo, AEPD 72 ordu)", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 10.5, "kideak": ["Amaia", "Ayub"], "hk": {"Amaia": 4, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Barne- eta kanpo-komunikazioa definitu, AEPDri 72 orduko epean jakinarazteko prozedura barne."}
      ]
