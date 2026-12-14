@@ -151,14 +151,14 @@
         <p class="ph-goal">${esc(a.helburua)}</p>
         <div class="ph-prog">
           <p class="ph-pct"><b>% ${p}</b> eginda</p>
-          <div class="bar" aria-hidden="true">${ORDER.map(st => { const h = sum(by(st), t => t.h); return h ? `<i class="${st}" style="width:${h / a.h * 100}%" title="${STATES[st]}: ${h} h"></i>` : ""; }).join("")}</div>
+          <div class="bar" aria-hidden="true">${ORDER.map(st => { const h = sum(by(st), t => t.h); return h ? `<i class="${st}" style="width:${h / a.h * 100}%" title="${STATES[st]}: ${fH(h)}"></i>` : ""; }).join("")}</div>
           <p class="ph-n">${ORDER.map(st => `<span><i class="dot ${st}"></i>${by(st).length} ${STATES[st].toLowerCase()}</span>`).join("")}</p>
         </div>
         <dl class="ph-facts">
           <div><dt>Datak</dt><dd>${range(a.s, a.e)}</dd></div>
           <div><dt>Aurkezpena</dt><dd>${ms ? fS(ms.s) : "—"}</dd></div>
           <div><dt>Atazak</dt><dd>${a.tasks.length}</dd></div>
-          <div><dt>Orduak</dt><dd>${a.h} h</dd></div>
+          <div><dt>Orduak</dt><dd>${fH(a.h)}</dd></div>
         </dl>
         <ul class="ph-mods" aria-label="Irakasgaiak">${codes.map(k => {
           const ts = a.tasks.filter(t => t.kodea === k), dn = ts.filter(t => t.egoera === "eginda").length;
@@ -188,7 +188,7 @@
           <li${i >= NOW_LIMIT ? " hidden" : ""}>
             <p class="it-top"><span class="zk">${t.zk}</span><span class="code">${esc(codeLabel(t.kodea))}</span><span class="it-note">${c.note(t)}</span></p>
             <p class="it-n">${esc(t.izena)}</p>
-            <p class="it-b">${who(t.kideak)}<span class="it-d">${range(t.s, t.e)}, ${t.h} h${t.ap ? ` · <b class="ap-t ${lvl(t.ap)}">% ${t.ap}</b>` : ""}</span></p>
+            <p class="it-b">${who(t.kideak)}<span class="it-d">${range(t.s, t.e)}, ${fH(t.h)}${t.ap ? ` · <b class="ap-t ${lvl(t.ap)}">% ${t.ap}</b>` : ""}</span></p>
           </li>`).join("")}</ul>${c.ts.length > NOW_LIMIT ? `<button type="button" class="more" aria-expanded="false">Erakutsi beste ${c.ts.length - NOW_LIMIT}</button>` : ""}` : `<p class="empty">${c.empty}</p>`}
       </div>`).join("");
   }
@@ -249,7 +249,7 @@
           `${t.mugarria ? "" : `<b style="width:${t.ap}%"></b>`}<span>${txt}</span>`);
         bar.type = "button";
         bar.dataset.key = t.key;
-        bar.title = `${t.zk} ${t.izena}\n${range(t.s, t.e)}, ${t.h} h\n${t.kideak.join(", ")}\nAurrerapena: % ${t.ap} (${STATES[t.egoera]})${isLate(t) ? " · epez kanpo" : ""}\nEgin klik aurrerapena aldatzeko`;
+        bar.title = `${t.zk} ${t.izena}\n${range(t.s, t.e)}, ${fH(t.h)}\n${t.kideak.map(k => t.hk && typeof t.hk[k] === "number" ? `${k} (${fH(t.hk[k])})` : k).join(", ")}\nAurrerapena: % ${t.ap} (${STATES[t.egoera]})${isLate(t) ? " · epez kanpo" : ""}\nEgin klik aurrerapena aldatzeko`;
         bar.setAttribute("aria-label", `${t.zk} ${t.izena}: % ${t.ap}. Aurrerapena aldatu`);
         put(bar, row, c1, c2);
         row++;
@@ -279,7 +279,7 @@
   let popAnchorKey = null;
   function fillPop(t) {
     pop.innerHTML = `
-      <p class="pop-zk"><span class="zk">${t.zk}</span>${range(t.s, t.e)} · ${t.h} h</p>
+      <p class="pop-zk"><span class="zk">${t.zk}</span>${range(t.s, t.e)} · ${fH(t.h)}</p>
       <p class="pop-n">${esc(t.izena)}</p>
       <p class="pop-l">Aurrerapena</p>
       <div class="steps">${STEPS.map(s => `<button type="button" class="step ${lvl(s)}" data-ap="${s}" aria-pressed="${t.ap === s}">${s}%</button>`).join("")}</div>
@@ -368,7 +368,7 @@
             <td class="c-zk"><span class="zk ${lvl(t.ap)}">${t.zk}</span></td>
             <td class="c-n"><p class="t-n">${esc(t.izena)}</p><p class="t-d">${esc(t.azalpena)}</p></td>
             <td class="c-d">${range(t.s, t.e)}${isLate(t) ? `<span class="late-tag">Epez kanpo</span>` : ""}</td>
-            <td class="c-h">${t.h} h</td>
+            <td class="c-h">${fH(t.h)}</td>
             <td class="c-w">${who(t.kideak)}</td>
             <td class="c-s">${progCell(t)}</td></tr>`;
         });
@@ -380,7 +380,7 @@
       box.append(wrap);
     });
     if (!n) box.innerHTML = `<p class="empty big">Ez dago iragazkiekin bat datorren atazarik. Aldatu bilaketa edo hautatu «Guztiak».</p>`;
-    $("#f-count").textContent = `${n} ataza, ${h} h`;
+    $("#f-count").textContent = `${n} ataza, ${fH(h)}`;
   }
   fK.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
@@ -471,6 +471,7 @@
     const txt = `// Erronka 2 · Planifikazioaren datuak
 // Orria eguneratzeko, fitxategi hau bakarrik aldatu behar da.
 // egoera: "eginda" | "egiten" | "egiteke"   ·   ap (aukerakoa): aurrerapena % 1-99 "egiten" dauden atazetan   ·   datak: "UUUU-HH-EE"
+// hk: kide bakoitzaren orduak atazan (egutegiko egun lektiboak; Amaia eta Ayub 6,5 h/egun, Jehangir eta Uday 5,5 h/egun). h = hk-ren batura.
 // Iturria: ${P.iturria}
 window.PLAN = {
 ${body}
@@ -536,14 +537,15 @@ ${body}
     return fl.map(v => v / k);
   };
   function drawTeam() {
-    const share = t => t.kideak.length ? t.h / t.kideak.length : 0;
+    // Kide bakoitzaren orduak: data.js-ko hk (egutegiko egun lektiboetan oinarrituta); bestela berdin banatuta
+    const share = (t, nm) => t.hk && typeof t.hk[nm] === "number" ? t.hk[nm] : (t.kideak.length ? t.h / t.kideak.length : 0);
     const grand = sum(ALL, t => t.h);
     const rows = TEAM.map(nm => {
       const mine = ALL.filter(t => t.kideak.includes(nm));
-      const byA = A.map(a => sum(a.tasks.filter(t => t.kideak.includes(nm)), share));
+      const byA = A.map(a => sum(a.tasks.filter(t => t.kideak.includes(nm)), t => share(t, nm)));
       const byCode = {};
-      mine.filter(t => !["PLAN", "AURK"].includes(t.kodea)).forEach(t => byCode[t.kodea] = (byCode[t.kodea] || 0) + share(t));
-      return { nm, mine, hh: sum(mine, share), byA, done: mine.filter(t => t.egoera === "eginda").length, codes: Object.entries(byCode).sort((x, y) => y[1] - x[1]) };
+      mine.filter(t => !["PLAN", "AURK"].includes(t.kodea)).forEach(t => byCode[t.kodea] = (byCode[t.kodea] || 0) + share(t, nm));
+      return { nm, mine, hh: sum(mine, t => share(t, nm)), byA, done: mine.filter(t => t.egoera === "eginda").length, codes: Object.entries(byCode).sort((x, y) => y[1] - x[1]) };
     });
     // Erakusteko balioak: kideen orduak = guztira; atal bakoitzeko zutabea = atalaren orduak; ehunekoak = % 100
     const hhR = fit(rows.map(r => r.hh), grand, 0.1);
