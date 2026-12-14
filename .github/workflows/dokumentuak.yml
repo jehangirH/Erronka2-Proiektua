@@ -3,17 +3,24 @@ name: Dokumentuak argitaratu
 # 1) Zubizarreta_Gailetak_dokumentuak*.zip bat igotzen bada, deskonprimitu eta irakasgaika antolatzen du.
 # 2) docs/dokumentuak/ karpetako .docx guztiei diseinu bateratua eta aurkibidea ematen die
 #    (.github/scripts/dokumentuak_diseinua.py).
+# 3) .docx eta .ctb guztiak PDF bihurtu eta jatorrizkoak kentzen ditu, webgunean PDFak bakarrik
+#    deskargatu ahal izateko; docs/data.js-ko estekak eta tamainak eguneratzen ditu (.github/scripts/dokumentuak_pdf.py).
 on:
   push:
     branches: [main]
     paths:
       - '**Zubizarreta_Gailetak_dokumentuak*.zip'
       - '.github/scripts/dokumentuak_diseinua.py'
+      - '.github/scripts/dokumentuak_pdf.py'
+      - '.github/scripts/ctb_pdf.py'
+      - 'docs/dokumentuak/**/*.docx'
+      - 'docs/dokumentuak/**/*.ctb'
       - '.github/workflows/dokumentuak.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   dokumentuak:
@@ -49,12 +56,22 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-crosextra-caladea python3-lxml
       - name: Diseinu bateratua eta aurkibidea
-        run: /usr/bin/python3 .github/scripts/dokumentuak_diseinua.py docs/dokumentuak
+        run: |
+          shopt -s globstar nullglob
+          f=( docs/dokumentuak/**/*.docx )
+          if [ ${#f[@]} -eq 0 ]; then echo "Ez dago .docx-ik"; exit 0; fi
+          /usr/bin/python3 .github/scripts/dokumentuak_diseinua.py docs/dokumentuak
+      - name: PDF bihurtu eta jatorrizkoak kendu
+        run: /usr/bin/python3 .github/scripts/dokumentuak_pdf.py docs/dokumentuak docs/data.js
       - name: Aldaketak gorde
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs/dokumentuak
+          git add -A docs/dokumentuak docs/data.js
           if git diff --cached --quiet; then echo "Aldaketarik ez"; exit 0; fi
-          git commit -m "Dokumentuak: diseinu bateratua eta aurkibidea"
+          git commit -m "Dokumentuak: diseinu bateratua, aurkibidea eta PDF bihurketa"
           git push
+      - name: GitHub Pages berriro eraiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages eraikitzea ezin izan da eskatu"
