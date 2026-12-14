@@ -2,7 +2,7 @@
 // Orria eguneratzeko, fitxategi hau bakarrik aldatu behar da.
 // egoera: "eginda" | "egiten" | "egiteke"   ·   datak: "UUUU-HH-EE"
 // hk: kide bakoitzaren orduak atazan. Erronkako egunak bakarrik (proiektuaren egutegia: urr. 23 proposamena, urr. 26 - aza. 13 eta abe. 3-16; ez asteburuak, ez azaroak 2, ez abenduak 7-8);
-//     egun bakoitzean kidearen orduak (Amaia eta Ayub 8:00-14:30 = 6,5 h; Jehangir eta Uday 8:00-13:30 = 5,5 h) egun horretako atazen artean banatzen dira. h = hk-ren batura.
+//     egun bakoitzean kidearen orduak, 30 min-ko atsedena kenduta (Amaia eta Ayub 8:00-14:30 = 6 h; Jehangir eta Uday 8:00-13:30 = 5 h), egun horretako atazen artean banatzen dira. h = hk-ren batura.
 // Iturria: Zubizarreta_Erronka2_Planifikazioa_v2.xlsx + Errubrika_Ziber_E2_26-27_T4.xlsx
 window.PLAN = {
  "proiektua": "Erronka 2 — Egiturak indartzen",
@@ -35,82 +35,82 @@ window.PLAN = {
      "kodea": "PLAN",
      "izenburua": "Plangintza eta antolaketa",
      "atazak": [
-      {"izena": "Proposamena prestatu eta aurkeztu", "hasi": "2026-10-23", "buka": "2026-10-23", "h": 24, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5.5, "Uday": 5.5, "Amaia": 6.5, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Enpresaren egoera aztertu eta segurtasun-proposamena prestatu eta aurkeztu."},
-      {"izena": "1. atalaren plangintza zehaztu eta lan-ildoak banatu", "hasi": "2026-10-26", "buka": "2026-10-26", "h": 18, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 3, "Uday": 5.5, "Amaia": 3, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Atazak, epeak eta arduradunak finkatu, eta lan-ildoak kideen artean banatu."}
+      {"izena": "Proposamena prestatu eta aurkeztu", "hasi": "2026-10-23", "buka": "2026-10-23", "h": 22, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5, "Uday": 5, "Amaia": 6, "Ayub": 6}, "egoera": "eginda", "azalpena": "Enpresaren egoera aztertu eta segurtasun-proposamena prestatu eta aurkeztu."},
+      {"izena": "1. atalaren plangintza zehaztu eta lan-ildoak banatu", "hasi": "2026-10-26", "buka": "2026-10-26", "h": 16.5, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 2.5, "Uday": 5, "Amaia": 3, "Ayub": 6}, "egoera": "eginda", "azalpena": "Atazak, epeak eta arduradunak finkatu, eta lan-ildoak kideen artean banatu."}
      ]
     },
     {
      "kodea": "SSG",
      "izenburua": "Sareak eta sistemak gotortzea",
      "atazak": [
-      {"izena": "Sare-eskema diseinatu: VLANak, azpisareak (VLSM), DMZ eta helbideratzea", "hasi": "2026-10-27", "buka": "2026-10-28", "h": 7.5, "kideak": ["Uday"], "hk": {"Uday": 7.5}, "egoera": "eginda", "azalpena": "Sarearen topologia logikoa definitu: VLANak, VLSM bidezko azpisareak, DMZ eremua eta IP helbideratze-plana."},
-      {"izena": "Suebaki perimetrala (pfSense) instalatu eta iragazki-arauak (default deny) konfiguratu", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 12.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 5, "Ayub": 7.5}, "egoera": "eginda", "azalpena": "pfSense perimetroko suebaki gisa jarri: dena ukatzen duen politika lehenetsia eta beharrezko trafikoa soilik baimentzen duten arauak."},
+      {"izena": "Sare-eskema diseinatu: VLANak, azpisareak (VLSM), DMZ eta helbideratzea", "hasi": "2026-10-27", "buka": "2026-10-28", "h": 6.5, "kideak": ["Uday"], "hk": {"Uday": 6.5}, "egoera": "eginda", "azalpena": "Sarearen topologia logikoa definitu: VLANak, VLSM bidezko azpisareak, DMZ eremua eta IP helbideratze-plana."},
+      {"izena": "Suebaki perimetrala (pfSense) instalatu eta iragazki-arauak (default deny) konfiguratu", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 11.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 4.5, "Ayub": 7}, "egoera": "eginda", "azalpena": "pfSense perimetroko suebaki gisa jarri: dena ukatzen duen politika lehenetsia eta beharrezko trafikoa soilik baimentzen duten arauak."},
       {"izena": "VLANak, ACLak eta port-security switch-etan konfiguratu", "hasi": "2026-10-30", "buka": "2026-11-03", "h": 3, "kideak": ["Uday"], "hk": {"Uday": 3}, "egoera": "eginda", "azalpena": "Switch-etan VLANak sortu, ACLak aplikatu eta port-security bidez baimendu gabeko gailuak blokeatu."},
-      {"izena": "Active Directory domeinua, GPOak eta 802.1X/RADIUS + MFA ezarri", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 6.5, "kideak": ["Uday"], "hk": {"Uday": 6.5}, "egoera": "eginda", "azalpena": "Domeinua muntatu, segurtasun-politikak GPO bidez zabaldu eta sarbidea 802.1X/RADIUS eta MFA bidez babestu."},
-      {"izena": "Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 4.5, "kideak": ["Uday"], "hk": {"Uday": 4.5}, "egoera": "eginda", "azalpena": "Bi kokapenen artean site-to-site tunel zifratua konfiguratu."},
-      {"izena": "3-2-1 babeskopiak eta zerbitzari zaharra babeskopia-biltegi gisa gotortu", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 3, "kideak": ["Uday"], "hk": {"Uday": 3}, "egoera": "eginda", "azalpena": "3-2-1 estrategia ezarri (3 kopia, 2 euskarri, 1 kanpoan) eta zerbitzari zaharra babeskopia-biltegi gotortu gisa berrerabili."},
-      {"izena": "Gailuetara FQDN bidezko sarbide ziurtatua (SSH eta WebGUI)", "hasi": "2026-11-10", "buka": "2026-11-11", "h": 9, "kideak": ["Uday", "Jehangir"], "hk": {"Uday": 3.5, "Jehangir": 5.5}, "egoera": "eginda", "azalpena": "EN-pfSense, EN-Mikrotik eta U1 Palo Alto IT/OT web-interfazeak eta EN-CertServ, U1-DMZIT-XAMPP eta U1-DMZOT-Ubuntu SSH zerbitzuak ziurtatu, FQDN bidez. SSG 5 · %8."}
+      {"izena": "Active Directory domeinua, GPOak eta 802.1X/RADIUS + MFA ezarri", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 6, "kideak": ["Uday"], "hk": {"Uday": 6}, "egoera": "eginda", "azalpena": "Domeinua muntatu, segurtasun-politikak GPO bidez zabaldu eta sarbidea 802.1X/RADIUS eta MFA bidez babestu."},
+      {"izena": "Egoitza nagusia eta U1 arteko VPN-a konfiguratu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 4, "kideak": ["Uday"], "hk": {"Uday": 4}, "egoera": "eginda", "azalpena": "Bi kokapenen artean site-to-site tunel zifratua konfiguratu."},
+      {"izena": "3-2-1 babeskopiak eta zerbitzari zaharra babeskopia-biltegi gisa gotortu", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 2.5, "kideak": ["Uday"], "hk": {"Uday": 2.5}, "egoera": "eginda", "azalpena": "3-2-1 estrategia ezarri (3 kopia, 2 euskarri, 1 kanpoan) eta zerbitzari zaharra babeskopia-biltegi gotortu gisa berrerabili."},
+      {"izena": "Gailuetara FQDN bidezko sarbide ziurtatua (SSH eta WebGUI)", "hasi": "2026-11-10", "buka": "2026-11-11", "h": 8.5, "kideak": ["Uday", "Jehangir"], "hk": {"Uday": 3.5, "Jehangir": 5}, "egoera": "eginda", "azalpena": "EN-pfSense, EN-Mikrotik eta U1 Palo Alto IT/OT web-interfazeak eta EN-CertServ, U1-DMZIT-XAMPP eta U1-DMZOT-Ubuntu SSH zerbitzuak ziurtatu, FQDN bidez. SSG 5 · %8."}
      ]
     },
     {
      "kodea": "ESJ",
      "izenburua": "Webgunearen zuzenketa eta dokumentazioa",
      "atazak": [
-      {"izena": "Webgunean erroreak bilatu, konpondu eta dokumentatu", "hasi": "2026-10-24", "buka": "2026-10-30", "h": 34, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 16.5, "Amaia": 17.5}, "egoera": "eginda", "azalpena": "Enpresaren webgunea berrikusi, akatsak eta segurtasun-arazoak zuzendu, eta aldaketak dokumentatu."}
+      {"izena": "Webgunean erroreak bilatu, konpondu eta dokumentatu", "hasi": "2026-10-24", "buka": "2026-10-30", "h": 31, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 15, "Amaia": 16}, "egoera": "eginda", "azalpena": "Enpresaren webgunea berrikusi, akatsak eta segurtasun-arazoak zuzendu, eta aldaketak dokumentatu."}
      ]
     },
     {
      "kodea": "OF",
      "izenburua": "Programazioa — Python automatizazioa",
      "atazak": [
-      {"izena": "Python script-a: irudirik gabeko erabiltzaileak bilatu datu-basean (SELECT)", "hasi": "2026-11-04", "buka": "2026-11-05", "h": 7.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 7.5}, "egoera": "eginda", "azalpena": "Datu-basera konektatu eta profil-irudirik ez duten erabiltzaileak SELECT kontsulta bidez identifikatu."},
+      {"izena": "Python script-a: irudirik gabeko erabiltzaileak bilatu datu-basean (SELECT)", "hasi": "2026-11-04", "buka": "2026-11-05", "h": 6.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 6.5}, "egoera": "eginda", "azalpena": "Datu-basera konektatu eta profil-irudirik ez duten erabiltzaileak SELECT kontsulta bidez identifikatu."},
       {"izena": "Emaila bidaltzeko automatizazioa (smtplib + STARTTLS) eta bidalketen erregistroa", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 3.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 3.5}, "egoera": "eginda", "azalpena": "Erabiltzaile horiei abisua modu seguruan (STARTTLS) bidali eta bidalketa bakoitza erregistroan gorde."},
-      {"izena": "Errore-kudeaketa (try/except) eta logging gehitu", "hasi": "2026-11-06", "buka": "2026-11-06", "h": 2, "kideak": ["Jehangir"], "hk": {"Jehangir": 2}, "egoera": "eginda", "azalpena": "Salbuespenak kudeatu script-a eten ez dadin, eta exekuzioaren gertaerak log fitxategian jaso."}
+      {"izena": "Errore-kudeaketa (try/except) eta logging gehitu", "hasi": "2026-11-06", "buka": "2026-11-06", "h": 1.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 1.5}, "egoera": "eginda", "azalpena": "Salbuespenak kudeatu script-a eten ez dadin, eta exekuzioaren gertaerak log fitxategian jaso."}
      ]
     },
     {
      "kodea": "HE",
      "izenburua": "Hacking etikoa",
      "atazak": [
-      {"izena": "Auditoria-plana eta idatzizko baimena prestatu", "hasi": "2026-11-05", "buka": "2026-11-05", "h": 3.5, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 2, "Amaia": 1.5}, "egoera": "eginda", "azalpena": "Auditoriaren irismena, mugak eta metodologia definitu, eta bezeroaren idatzizko baimena prestatu."},
+      {"izena": "Auditoria-plana eta idatzizko baimena prestatu", "hasi": "2026-11-05", "buka": "2026-11-05", "h": 3, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 1.5, "Amaia": 1.5}, "egoera": "eginda", "azalpena": "Auditoriaren irismena, mugak eta metodologia definitu, eta bezeroaren idatzizko baimena prestatu."},
       {"izena": "Zerbitzuen azterketa (Nmap, WhatWeb eta Gobuster)", "hasi": "2026-11-06", "buka": "2026-11-06", "h": 2, "kideak": ["Amaia"], "hk": {"Amaia": 2}, "egoera": "eginda", "azalpena": "Ataka eta zerbitzu irekiak Nmap bidez identifikatu, web-teknologiak WhatWeb-ekin detektatu eta direktorio ezkutuak Gobuster-ekin bilatu."},
-      {"izena": "Web zerbitzariaren eta aplikazioaren konfigurazioaren azterketa (HTTP, HTTPS, segurtasun-goiburuak eta cookieak)", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 2, "kideak": ["Jehangir"], "hk": {"Jehangir": 2}, "egoera": "eginda", "azalpena": "HTTP/HTTPS konfigurazioa, segurtasun-goiburuak eta cookieen atributuak (Secure, HttpOnly, SameSite) egiaztatu."},
-      {"izena": "Web aplikazioaren segurtasun-probak egitea (SQL Injection, XSS, autentifikazioa eta saioen kudeaketa)", "hasi": "2026-11-09", "buka": "2026-11-10", "h": 8.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 8.5}, "egoera": "eginda", "azalpena": "SQL injekzioa, XSS, autentifikazioa eta saioen kudeaketa probatu proba-ingurunean."},
-      {"izena": "Emaitzak aztertzea eta dokumentatzea", "hasi": "2026-11-11", "buka": "2026-11-12", "h": 22, "kideak": ["Jehangir", "Uday", "Amaia"], "hk": {"Jehangir": 8, "Uday": 7.5, "Amaia": 6.5}, "egoera": "eginda", "azalpena": "Aurkikuntzak larritasunaren arabera sailkatu eta zuzenketa-neurriekin batera txostenean dokumentatu."}
+      {"izena": "Web zerbitzariaren eta aplikazioaren konfigurazioaren azterketa (HTTP, HTTPS, segurtasun-goiburuak eta cookieak)", "hasi": "2026-11-06", "buka": "2026-11-07", "h": 1.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 1.5}, "egoera": "eginda", "azalpena": "HTTP/HTTPS konfigurazioa, segurtasun-goiburuak eta cookieen atributuak (Secure, HttpOnly, SameSite) egiaztatu."},
+      {"izena": "Web aplikazioaren segurtasun-probak egitea (SQL Injection, XSS, autentifikazioa eta saioen kudeaketa)", "hasi": "2026-11-09", "buka": "2026-11-10", "h": 7.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 7.5}, "egoera": "eginda", "azalpena": "SQL injekzioa, XSS, autentifikazioa eta saioen kudeaketa probatu proba-ingurunean."},
+      {"izena": "Emaitzak aztertzea eta dokumentatzea", "hasi": "2026-11-11", "buka": "2026-11-12", "h": 20, "kideak": ["Jehangir", "Uday", "Amaia"], "hk": {"Jehangir": 7.5, "Uday": 6.5, "Amaia": 6}, "egoera": "eginda", "azalpena": "Aurkikuntzak larritasunaren arabera sailkatu eta zuzenketa-neurriekin batera txostenean dokumentatu."}
      ]
     },
     {
      "kodea": "AAI",
      "izenburua": "Auzitegi-analisi informatikoa",
      "atazak": [
-      {"izena": "Zaintza-katea (Chain of Custody): txantiloia definitu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 10.5, "kideak": ["Amaia", "Ayub"], "hk": {"Amaia": 4, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Ebidentzien zaintza-katearen txantiloia definitu: nork, noiz eta nola maneiatzen dituen."},
-      {"izena": "Ebidentziak bildu modu seguruan (RAM, SHA-256 hash-ak)", "hasi": "2026-11-09", "buka": "2026-11-10", "h": 7.5, "kideak": ["Uday"], "hk": {"Uday": 7.5}, "egoera": "eginda", "azalpena": "RAM memoriaren irudia eskuratu eta osotasuna SHA-256 hash-ekin bermatu."},
+      {"izena": "Zaintza-katea (Chain of Custody): txantiloia definitu", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 9.5, "kideak": ["Amaia", "Ayub"], "hk": {"Amaia": 3.5, "Ayub": 6}, "egoera": "eginda", "azalpena": "Ebidentzien zaintza-katearen txantiloia definitu: nork, noiz eta nola maneiatzen dituen."},
+      {"izena": "Ebidentziak bildu modu seguruan (RAM, SHA-256 hash-ak)", "hasi": "2026-11-09", "buka": "2026-11-10", "h": 6.5, "kideak": ["Uday"], "hk": {"Uday": 6.5}, "egoera": "eginda", "azalpena": "RAM memoriaren irudia eskuratu eta osotasuna SHA-256 hash-ekin bermatu."},
       {"izena": "Analisia egin (Volatility) eta sare-kaptura (Wireshark)", "hasi": "2026-11-10", "buka": "2026-11-11", "h": 3.5, "kideak": ["Uday"], "hk": {"Uday": 3.5}, "egoera": "eginda", "azalpena": "Memoria-irudia Volatility-rekin aztertu eta sare-trafikoa Wireshark-ekin ikertu."},
-      {"izena": "Ikerketaren dokumentazioa (CherryTree)", "hasi": "2026-11-11", "buka": "2026-11-12", "h": 6.5, "kideak": ["Amaia"], "hk": {"Amaia": 6.5}, "egoera": "eginda", "azalpena": "Ikerketa forentsearen oharrak eta aurkikuntzak CherryTree-n antolatu eta dokumentatu."}
+      {"izena": "Ikerketaren dokumentazioa (CherryTree)", "hasi": "2026-11-11", "buka": "2026-11-12", "h": 6, "kideak": ["Amaia"], "hk": {"Amaia": 6}, "egoera": "eginda", "azalpena": "Ikerketa forentsearen oharrak eta aurkikuntzak CherryTree-n antolatu eta dokumentatu."}
      ]
     },
     {
      "kodea": "ZAA",
      "izenburua": "Zibersegurtasunaren arloko araudia",
      "atazak": [
-      {"izena": "Araudi aplikagarriak aztertu (RGPD, LOPDGDD, ISO 27001, IEC 62443)", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 28.5, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 8.5, "Uday": 5, "Amaia": 7.5, "Ayub": 7.5}, "egoera": "eginda", "azalpena": "Enpresari aplikatzen zaion araudia aztertu: datuen babesa, ISO/IEC 27001 eta industria-sistemetarako IEC 62443."},
-      {"izena": "Datuak babesteko neurriak eta DPO rola zehaztu", "hasi": "2026-11-03", "buka": "2026-11-04", "h": 6.5, "kideak": ["Amaia"], "hk": {"Amaia": 6.5}, "egoera": "eginda", "azalpena": "Neurri tekniko eta antolakuntzakoak eta Datuak Babesteko Ordezkariaren (DPO) eginkizunak zehaztu."}
+      {"izena": "Araudi aplikagarriak aztertu (RGPD, LOPDGDD, ISO 27001, IEC 62443)", "hasi": "2026-10-28", "buka": "2026-10-30", "h": 26, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 7.5, "Uday": 4.5, "Amaia": 7, "Ayub": 7}, "egoera": "eginda", "azalpena": "Enpresari aplikatzen zaion araudia aztertu: datuen babesa, ISO/IEC 27001 eta industria-sistemetarako IEC 62443."},
+      {"izena": "Datuak babesteko neurriak eta DPO rola zehaztu", "hasi": "2026-11-03", "buka": "2026-11-04", "h": 6, "kideak": ["Amaia"], "hk": {"Amaia": 6}, "egoera": "eginda", "azalpena": "Neurri tekniko eta antolakuntzakoak eta Datuak Babesteko Ordezkariaren (DPO) eginkizunak zehaztu."}
      ]
     },
     {
      "kodea": "ZG/SGSI",
      "izenburua": "Zibersegurtasun-gorabeherak eta SGSI",
      "atazak": [
-      {"izena": "Arrisku-kudeaketa: aktiboak, mehatxuak eta arriskuen balorazioa (probabilitatea x eragina)", "hasi": "2026-10-29", "buka": "2026-10-31", "h": 12, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 3, "Amaia": 4.5, "Ayub": 4.5}, "egoera": "eginda", "azalpena": "Aktiboak identifikatu, mehatxuak aztertu eta arriskua probabilitatea × eragina erabiliz baloratu."},
-      {"izena": "SGSI eta gorabeheren erantzun-plana (NIST zikloa) antolatu", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 14.5, "kideak": ["Uday", "Amaia"], "hk": {"Uday": 6.5, "Amaia": 8}, "egoera": "eginda", "azalpena": "SGSIa antolatu eta gorabeherei erantzuteko plana NIST zikloan oinarritu."},
-      {"izena": "Komunikazio-plana osatu (barne/kanpo, AEPD 72 ordu)", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 10.5, "kideak": ["Amaia", "Ayub"], "hk": {"Amaia": 4, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "Barne- eta kanpo-komunikazioa definitu, AEPDri 72 orduko epean jakinarazteko prozedura barne."}
+      {"izena": "Arrisku-kudeaketa: aktiboak, mehatxuak eta arriskuen balorazioa (probabilitatea x eragina)", "hasi": "2026-10-29", "buka": "2026-10-31", "h": 11, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 3, "Amaia": 4, "Ayub": 4}, "egoera": "eginda", "azalpena": "Aktiboak identifikatu, mehatxuak aztertu eta arriskua probabilitatea × eragina erabiliz baloratu."},
+      {"izena": "SGSI eta gorabeheren erantzun-plana (NIST zikloa) antolatu", "hasi": "2026-11-03", "buka": "2026-11-05", "h": 13.5, "kideak": ["Uday", "Amaia"], "hk": {"Uday": 6, "Amaia": 7.5}, "egoera": "eginda", "azalpena": "SGSIa antolatu eta gorabeherei erantzuteko plana NIST zikloan oinarritu."},
+      {"izena": "Komunikazio-plana osatu (barne/kanpo, AEPD 72 ordu)", "hasi": "2026-11-05", "buka": "2026-11-06", "h": 9.5, "kideak": ["Amaia", "Ayub"], "hk": {"Amaia": 3.5, "Ayub": 6}, "egoera": "eginda", "azalpena": "Barne- eta kanpo-komunikazioa definitu, AEPDri 72 orduko epean jakinarazteko prozedura barne."}
      ]
     },
     {
      "kodea": "AURK",
      "izenburua": "Entrega eta aurkezpena",
      "atazak": [
-      {"izena": "1. atalaren entrega eta aurkezpena", "hasi": "2026-11-13", "buka": "2026-11-13", "h": 24, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5.5, "Uday": 5.5, "Amaia": 6.5, "Ayub": 6.5}, "egoera": "eginda", "azalpena": "1. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
+      {"izena": "1. atalaren entrega eta aurkezpena", "hasi": "2026-11-13", "buka": "2026-11-13", "h": 22, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5, "Uday": 5, "Amaia": 6, "Ayub": 6}, "egoera": "eginda", "azalpena": "1. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
      ]
     }
    ]
@@ -127,8 +127,8 @@ window.PLAN = {
      "kodea": "SSG",
      "izenburua": "Sareak eta sistemak gotortzea — SIEM, probak eta segurtasun-kopiak",
      "atazak": [
-      {"izena": "Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 9.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 4, "Ayub": 5.5}, "egoera": "egiteke", "azalpena": "Wazuh ondo hedatu eta gutxienez 5 iturri lotu (adib. pfSense, Mikrotik, Active Directory, web-zerbitzaria eta Proxmox), agente edo syslog bidez, eta datuak iristen direla egiaztatu. SSG 7 · %10,5."},
-      {"izena": "Konektibitate probak definitu eta pasatu", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 7.5, "kideak": ["Uday", "Jehangir", "Amaia"], "hk": {"Uday": 2, "Jehangir": 2.5, "Amaia": 3}, "egoera": "egiteke", "azalpena": "Espero diren arau guztiak jasotzen dituen konektibitate-proba definitu (baimendutako eta debekatutako bideak), pasatu eta emaitzak dokumentatu, faltan kasurik utzi gabe. SSG 8 · %3."},
+      {"izena": "Wazuh SIEM instalatu eta gutxienez 5 iturritako informazioa jaso", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 9, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 4, "Ayub": 5}, "egoera": "egiteke", "azalpena": "Wazuh ondo hedatu eta gutxienez 5 iturri lotu (adib. pfSense, Mikrotik, Active Directory, web-zerbitzaria eta Proxmox), agente edo syslog bidez, eta datuak iristen direla egiaztatu. SSG 7 · %10,5."},
+      {"izena": "Konektibitate probak definitu eta pasatu", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 7, "kideak": ["Uday", "Jehangir", "Amaia"], "hk": {"Uday": 2, "Jehangir": 2.5, "Amaia": 2.5}, "egoera": "egiteke", "azalpena": "Espero diren arau guztiak jasotzen dituen konektibitate-proba definitu (baimendutako eta debekatutako bideak), pasatu eta emaitzak dokumentatu, faltan kasurik utzi gabe. SSG 8 · %3."},
       {"izena": "Gailuen konfigurazioen segurtasun-kopiak bertsio-kontrolarekin", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 3, "kideak": ["Uday", "Jehangir"], "hk": {"Uday": 1.5, "Jehangir": 1.5}, "egoera": "egiteke", "azalpena": "Gailu guztien konfigurazioen kopiak bertsio-kontrol batekin gorde (adib. Git), prozedura dokumentatu eta hobekuntzak proposatu. SSG 9 · %6."}
      ]
     },
@@ -136,10 +136,10 @@ window.PLAN = {
      "kodea": "SSG",
      "izenburua": "IT/OT integrazioa eta segurtasun industriala",
      "atazak": [
-      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 9.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 4, "Ayub": 5.5}, "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri, OT gailuetarako sarbide segururako oinarria."},
-      {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 9, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 2, "Amaia": 3, "Ayub": 4}, "egoera": "egiteke", "azalpena": "PLCa (OpenPLC) instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako (FUXA SCADA) komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
-      {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 8.5, "kideak": ["Uday", "Jehangir", "Ayub"], "hk": {"Uday": 2, "Jehangir": 2.5, "Ayub": 4}, "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
-      {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4.5, "kideak": ["Uday", "Amaia"], "hk": {"Uday": 2.5, "Amaia": 2}, "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."},
+      {"izena": "IDMZ diseinatu eta IT/OT segmentazioa (Purdue eredua) ezarri", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 8.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 3.5, "Ayub": 5}, "egoera": "egiteke", "azalpena": "IT eta OT sareen artean IDMZ eremua diseinatu eta segmentazioa Purdue ereduaren mailen arabera ezarri, OT gailuetarako sarbide segururako oinarria."},
+      {"izena": "PLCa konfiguratu eta programatu, HMI-ra Modbus bidez komunikatuta", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 8, "kideak": ["Uday", "Amaia", "Ayub"], "hk": {"Uday": 2, "Amaia": 2.5, "Ayub": 3.5}, "egoera": "egiteke", "azalpena": "PLCa (OpenPLC) instalatu, eskatutako funtzionalitatea programatu, faktorian behar diren aldaketak simulatu eta HMI-rako (FUXA SCADA) komunikazioa Modbus bidez bermatu. SSG 10 · %3."},
+      {"izena": "PLC gailuetara kanpotik modu seguruan konektatu (Node-RED)", "hasi": "2026-12-09", "buka": "2026-12-11", "h": 8, "kideak": ["Uday", "Jehangir", "Ayub"], "hk": {"Uday": 2, "Jehangir": 2.5, "Ayub": 3.5}, "egoera": "egiteke", "azalpena": "Node-RED instalatu eta konfiguratu, kanpotik PLCrako konexioa lortu eta suhesian arau egokiak sortu, konexioa modu seguruan egin dadin. SSG 10 · %3."},
+      {"izena": "OT aldeari erasoak simulatu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 4, "kideak": ["Uday", "Amaia"], "hk": {"Uday": 2, "Amaia": 2}, "egoera": "egiteke", "azalpena": "OT aldearen aurkako erasoak simulatu, arrakasta lortu eta dokumentatu, eta erasoak ekiditeko OT aldean egin beharreko aldaketak proposatu. SSG 10 · %3."},
        {"izena": "OT honeypot-a (Conpot) eta Modbus arauak IPS-an konfiguratu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 4, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 1.5, "Ayub": 2.5}, "egoera": "egiteke", "azalpena": "OT sarean Conpot honeypot-a hedatu eta IPS-an Modbus trafikorako arauak konfiguratu, OT aldearen aurkako erasoak detektatzeko."}
      ]
     },
@@ -147,8 +147,8 @@ window.PLAN = {
       "kodea": "SSG",
       "izenburua": "Sareak eta sistemak gotortzea — sarbide segurua, pasahitzak eta VPN",
       "atazak": [
-       {"izena": "Pasahitz-kudeatzailea ezarri eta pasahitz-politika idatzi", "hasi": "2026-12-04", "buka": "2026-12-04", "h": 1.5, "kideak": ["Uday"], "hk": {"Uday": 1.5}, "egoera": "egiteke", "azalpena": "Taldekide guztiek beren ekipotik erabil dezaketen pasahitz-kudeatzaile segurua ezarri, eta pasahitz-politika osoa idatzi (konplexutasuna, aldatzeko epea...). SSG 4 · %5."},
-       {"izena": "P2B VPN-a (OpenVPN), politikak eta Zero Trust egiaztatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 4, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 1.5, "Ayub": 2.5}, "egoera": "egiteke", "azalpena": "OpenVPN bidezko bezero-egoitza VPN-a funtzionatzen utzi, eskatutako politikak konfiguratu eta irekita egon behar ez den atakarik edo biderik ez dagoela egiaztatu. SSG 6 · %3,75."},
+       {"izena": "Pasahitz-kudeatzailea ezarri eta pasahitz-politika idatzi", "hasi": "2026-12-04", "buka": "2026-12-04", "h": 1, "kideak": ["Uday"], "hk": {"Uday": 1}, "egoera": "egiteke", "azalpena": "Taldekide guztiek beren ekipotik erabil dezaketen pasahitz-kudeatzaile segurua ezarri, eta pasahitz-politika osoa idatzi (konplexutasuna, aldatzeko epea...). SSG 4 · %5."},
+       {"izena": "P2B VPN-a (OpenVPN), politikak eta Zero Trust egiaztatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 3.5, "kideak": ["Uday", "Ayub"], "hk": {"Uday": 1, "Ayub": 2.5}, "egoera": "egiteke", "azalpena": "OpenVPN bidezko bezero-egoitza VPN-a funtzionatzen utzi, eskatutako politikak konfiguratu eta irekita egon behar ez den atakarik edo biderik ez dagoela egiaztatu. SSG 6 · %3,75."},
        {"izena": "Honeynet / honeypot-a (T-Pot) jarri eta probatu", "hasi": "2026-12-11", "buka": "2026-12-11", "h": 0.5, "kideak": ["Uday"], "hk": {"Uday": 0.5}, "egoera": "egiteke", "azalpena": "T-Pot honeynet-a hedatu, erasoak erakartzen dituela probatu eta jasotako datuak aztertu."}
       ]
      },
@@ -156,13 +156,13 @@ window.PLAN = {
      "kodea": "ESJ",
      "izenburua": "Ekoizpen seguruan jartzea — PHP salerosketa-webgunea",
      "atazak": [
-      {"izena": "Datu-basearen egitura diseinatu (erabiltzaileak, produktuak, kategoriak, eskaerak, ordainketak)", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 8, "kideak": ["Jehangir"], "hk": {"Jehangir": 8}, "egoera": "egiteke", "azalpena": "Datu-basearen eredua diseinatu: erabiltzaileak, produktuak, kategoriak, eskaerak eta ordainketak."},
+      {"izena": "Datu-basearen egitura diseinatu (erabiltzaileak, produktuak, kategoriak, eskaerak, ordainketak)", "hasi": "2026-12-03", "buka": "2026-12-04", "h": 7.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 7.5}, "egoera": "egiteke", "azalpena": "Datu-basearen eredua diseinatu: erabiltzaileak, produktuak, kategoriak, eskaerak eta ordainketak."},
        {"izena": "Bertsio-kontrola: GitHub errepositorioa, branch-ak (main, develop, feature) eta pull request-ak", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 0.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 0.5}, "egoera": "eginda", "azalpena": "Webgunearen aldaketak Git eta GitHub bidez kudeatu: main, develop eta feature/ci-cd branch-ak, feature-tik develop-era eta main-era --no-ff merge-ak, #1 pull request-a eta sekretuak (.env, ziurtagiriak) .gitignore bidez kanpoan. ESJ 8 · %1,25."},
-      {"izena": "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)", "hasi": "2026-12-04", "buka": "2026-12-15", "h": 19, "kideak": ["Jehangir", "Uday"], "hk": {"Jehangir": 8, "Uday": 11}, "egoera": "egiteke", "azalpena": "Salerosketa-webgunea garatu: produktu-katalogoa, erosketa-saskia eta eskaeren kudeaketa."},
+      {"izena": "PHP + MariaDB salerosketa-webgunea garatu (katalogoa, saskia, eskaerak)", "hasi": "2026-12-04", "buka": "2026-12-15", "h": 17, "kideak": ["Jehangir", "Uday"], "hk": {"Jehangir": 7, "Uday": 10}, "egoera": "egiteke", "azalpena": "Salerosketa-webgunea garatu: produktu-katalogoa, erosketa-saskia eta eskaeren kudeaketa."},
       {"izena": "Rolak eta baimenak garatu (bezeroa, banatzailea, admin)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 1.5, "kideak": ["Uday"], "hk": {"Uday": 1.5}, "egoera": "egiteke", "azalpena": "Erabiltzaile-rolak (bezeroa, banatzailea, admin) eta bakoitzaren baimenak inplementatu."},
       {"izena": "Segurtasun-kontrolak ezarri: PDO prepared statements, Argon2id, CSRF, XSS babesa eta saioen kudeaketa", "hasi": "2026-12-11", "buka": "2026-12-11", "h": 1, "kideak": ["Jehangir"], "hk": {"Jehangir": 1}, "egoera": "egiteke", "azalpena": "Kontsulta prestatuak (PDO), pasahitzen hash-a Argon2id-ekin eta CSRF eta XSS erasoen aurkako babesa ezarri. Saioak kasu guztietan babestu (cookie seguruak, saio-IDa berritu, iraungitzea). ESJ 6 · %10."},
       {"izena": "CI/CD pipeline-a GitHub Actions-ekin sortu (PHPStan, PHPUnit, kontenedoreen probak eta paketea)", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 0.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 0.5}, "egoera": "eginda", "azalpena": "GitHub Actions-en hiru job katean: kalitatea eta 23 proba unitario (PHP 8.3 eta 8.4, composer audit, PHPStan, PHPUnit), kontenedoreak eraiki eta 45 integrazio-proba, eta main-en hedatzeko paketea. ESJ 8 · %1,25."},
-       {"izena": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua", "hasi": "2026-12-09", "buka": "2026-12-15", "h": 11.5, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 5, "Amaia": 6.5}, "egoera": "egiteke", "azalpena": "Android aplikazioak behar dituen baimenak aztertu, erabaki eta inplementatu, eta datuak modu seguruan biltegiratzen direla bermatu (Keystore, datu enkriptatuak), probekin. ESJ 7 · %30."},
+       {"izena": "Mugikor-aplikazioa: baimenak eta datuen biltegiratze segurua", "hasi": "2026-12-09", "buka": "2026-12-15", "h": 10.5, "kideak": ["Jehangir", "Amaia"], "hk": {"Jehangir": 4.5, "Amaia": 6}, "egoera": "egiteke", "azalpena": "Android aplikazioak behar dituen baimenak aztertu, erabaki eta inplementatu, eta datuak modu seguruan biltegiratzen direla bermatu (Keystore, datu enkriptatuak), probekin. ESJ 7 · %30."},
        {"izena": "Eraso-bektoreak, arriskuak eta ahulezien zerrenda dokumentatu", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 2, "kideak": ["Amaia"], "hk": {"Amaia": 2}, "egoera": "egiteke", "azalpena": "Aplikazioen segurtasun-maila zehaztu, eraso-bektore ohikoenak eta haien arriskuak identifikatu, eta ahulezien zerrenda osoa eta azaldua egin. ESJ 4 · ESJ 5."},
        {"izena": "Webgunea eta zerbitzuak Docker kontenedoreetan hedatu", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 0.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 0.5}, "egoera": "eginda", "azalpena": "Webgunea eta zerbitzuak hiru kontenedoretan hedatu Docker Compose bidez (nginx, PHP + Apache eta MariaDB): healthcheck-ak eta abiarazte-ordena, TLS ziurtagiria automatikoki eta db eta web sare barnean isolatuta. ESJ 8 · %1,25."}
      ]
@@ -171,7 +171,7 @@ window.PLAN = {
       "kodea": "OF",
       "izenburua": "Programazioa — Python automatizazioa",
       "atazak": [
-       {"izena": "Script-aren exekuzio automatikoa (cron) eta maiztasuna arrazoitu", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 1.5, "kideak": ["Ayub"], "hk": {"Ayub": 1.5}, "egoera": "egiteke", "azalpena": "1. ataleko Python script-a automatikoki exekutatzeko programatu, eta noiz eta zenbatero exekutatzen den arrazoitu. OF 4 · %2."}
+       {"izena": "Script-aren exekuzio automatikoa (cron) eta maiztasuna arrazoitu", "hasi": "2026-12-09", "buka": "2026-12-09", "h": 1, "kideak": ["Ayub"], "hk": {"Ayub": 1}, "egoera": "egiteke", "azalpena": "1. ataleko Python script-a automatikoki exekutatzeko programatu, eta noiz eta zenbatero exekutatzen den arrazoitu. OF 4 · %2."}
       ]
      },
      {
@@ -179,9 +179,9 @@ window.PLAN = {
       "izenburua": "Hacking etikoa — pasahitzak, eskalada eta mugikorra",
       "atazak": [
        {"izena": "Baimendutako proba-ingurunean pasahitz bidezko erasoa egin eta dokumentatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 2.5, "kideak": ["Ayub"], "hk": {"Ayub": 2.5}, "egoera": "egiteke", "azalpena": "Hiztegi egoki batekin (Hydra / John the Ripper) pasahitz-eraso bat egin, eta baliabideak eta pausoak zehatz dokumentatu. HE 4 · %7,5."},
-       {"izena": "Proba-ingurunean pribilegioen eskalada egin eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 2.5, "kideak": ["Uday"], "hk": {"Uday": 2.5}, "egoera": "egiteke", "azalpena": "Ahultasun egoki bat erabiliz pribilegioen eskalada lortu, eta erasoa errepikatzeko adina informazioz dokumentatu. HE 5 · %4,5."},
+       {"izena": "Proba-ingurunean pribilegioen eskalada egin eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 2, "kideak": ["Uday"], "hk": {"Uday": 2}, "egoera": "egiteke", "azalpena": "Ahultasun egoki bat erabiliz pribilegioen eskalada lortu, eta erasoa errepikatzeko adina informazioz dokumentatu. HE 5 · %4,5."},
        {"izena": "Webguneko baimenik gabeko datuetarako sarbidea aztertu eta dokumentatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 2, "kideak": ["Jehangir"], "hk": {"Jehangir": 2}, "egoera": "egiteke", "azalpena": "Baimendu gabeko datuetara sarbidea ematen duen ahultasuna aurkitu eta erabili, eta erasoa errepikatzeko adina informazioz dokumentatu. HE 5 · %4,5."},
-       {"izena": "Mugikorreko aplikazioaren ahultasunak ADB eta Drozer bidez aztertu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 3.5, "kideak": ["Amaia"], "hk": {"Amaia": 3.5}, "egoera": "egiteke", "azalpena": "Bezero aldeko aplikazioa adb eta drozer bidez aztertu eta osagai motaren arabera dokumentatu, konpontzeko gomendioekin. HE 6 · %12."},
+       {"izena": "Mugikorreko aplikazioaren ahultasunak ADB eta Drozer bidez aztertu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 3, "kideak": ["Amaia"], "hk": {"Amaia": 3}, "egoera": "egiteke", "azalpena": "Bezero aldeko aplikazioa adb eta drozer bidez aztertu eta osagai motaren arabera dokumentatu, konpontzeko gomendioekin. HE 6 · %12."},
        {"izena": "Aurkitutako ahultasunak dokumentatu eta konponbideak proposatu", "hasi": "2026-12-15", "buka": "2026-12-15", "h": 1.5, "kideak": ["Jehangir"], "hk": {"Jehangir": 1.5}, "egoera": "egiteke", "azalpena": "2. ataleko proba guztietan aurkitutako ahultasunak larritasunaren arabera sailkatu, ondorioak azaldu eta epe motz, ertain eta luzerako konponbideak proposatu. HE 3 · %9."}
       ]
      },
@@ -202,7 +202,7 @@ window.PLAN = {
       {"izena": "Erantzukizun penaleko eredua definitu (UNE 19601 / ISO 37001)", "hasi": "2026-12-09", "buka": "2026-12-10", "h": 2, "kideak": ["Amaia"], "hk": {"Amaia": 2}, "egoera": "egiteke", "azalpena": "Erantzukizun penala prebenitzeko eredua (compliance) definitu, UNE 19601 eta ISO 37001 arauetan oinarrituta."},
        {"izena": "Erakundeari aplikagarriak diren legeak, arauak eta estandarrak identifikatu", "hasi": "2026-12-10", "buka": "2026-12-11", "h": 1.5, "kideak": ["Amaia"], "hk": {"Amaia": 1.5}, "egoera": "egiteke", "azalpena": "Erantzukizun penalari eta compliance-ari dagozkion lege, arau eta estandar aplikagarriak modu zehatzean identifikatu. ZAA 3 · %5."},
        {"izena": "Legeak eta arauak betetzeko segurtasun-plana garatu", "hasi": "2026-12-11", "buka": "2026-12-14", "h": 2, "kideak": ["Amaia"], "hk": {"Amaia": 2}, "egoera": "egiteke", "azalpena": "Lege eta arauen betetzea bermatzen duen segurtasun-plan zehatza eta garatua idatzi. ZAA 3 · %5."},
-       {"izena": "Araudia betetzeko prozedurak definitu eta dokumentatu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 3.5, "kideak": ["Amaia"], "hk": {"Amaia": 3.5}, "egoera": "egiteke", "azalpena": "Lege eta arauak betetzeko prozedura multzoa modu zehatzean definitu eta dokumentatu. ZAA 3 · %5."}
+       {"izena": "Araudia betetzeko prozedurak definitu eta dokumentatu", "hasi": "2026-12-14", "buka": "2026-12-15", "h": 3, "kideak": ["Amaia"], "hk": {"Amaia": 3}, "egoera": "egiteke", "azalpena": "Lege eta arauak betetzeko prozedura multzoa modu zehatzean definitu eta dokumentatu. ZAA 3 · %5."}
      ]
     },
     {
@@ -216,7 +216,7 @@ window.PLAN = {
      "kodea": "AURK",
      "izenburua": "Entrega eta aurkezpena",
      "atazak": [
-      {"izena": "2. atalaren entrega eta aurkezpena", "hasi": "2026-12-16", "buka": "2026-12-16", "h": 24, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5.5, "Uday": 5.5, "Amaia": 6.5, "Ayub": 6.5}, "egoera": "egiteke", "azalpena": "2. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
+      {"izena": "2. atalaren entrega eta aurkezpena", "hasi": "2026-12-16", "buka": "2026-12-16", "h": 22, "kideak": ["Jehangir", "Uday", "Amaia", "Ayub"], "hk": {"Jehangir": 5, "Uday": 5, "Amaia": 6, "Ayub": 6}, "egoera": "egiteke", "azalpena": "2. ataleko emaitza guztiak bildu, entregatu eta taldean aurkeztu.", "mugarria": true}
      ]
     }
    ]
