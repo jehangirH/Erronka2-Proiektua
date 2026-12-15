@@ -1,0 +1,3 @@
+dbd09d9^ docs/dokumentuak/HE/Pentesting_txostena_Zubizarreta_Gailetak.docx
+dbd09d9^ docs/dokumentuak/AAI/Sareko_analisi_forentsearen_txostena.docx
+7bebf40 docs/dokumentuak/AAI/ZGLO001_analisia.ctb
