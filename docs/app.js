@@ -627,6 +627,17 @@ ${body}
       kodeak.map(k => `<a class="tab" href="#${slug(k)}" data-k="${esc(k)}" title="${esc(P.moduluak[k])}">${esc(k)} <span>${DOCS.filter(x => x.kodea === k).length}</span></a>`).join("");
     docBox.append(nav);
 
+    // Atalaren araberako iragazkia (2.1 / 2.2): dokumentu bakoitza zein ataletan entregatu zen
+    const atalak = [...new Set(DOCS.map(x => x.atala).filter(Boolean))].sort();
+    let atalaSel = "", curK = "";
+    const pill = a => a ? `<span class="doc-atala" title="Erronka ${esc(a)}">${esc(a)}</span>` : "";
+    const anav = el("div", "doc-atalak");
+    if (atalak.length > 1) {
+      anav.innerHTML = `<span class="lbl">Atala</span>` + ["", ...atalak].map(a =>
+        `<button type="button" data-a="${esc(a)}">${a ? "Erronka " + esc(a) : "Guztiak"} <span>${a ? DOCS.filter(x => x.atala === a).length : DOCS.length}</span></button>`).join("");
+      docBox.append(anav);
+    }
+
     const layout = el("div", "doc-layout");
     let n = 0;
     const idx = el("nav", "doc-index");
@@ -634,7 +645,7 @@ ${body}
     idx.innerHTML = `<h3>Aurkibidea</h3><ol>${kodeak.map(k => {
       const ds = DOCS.filter(x => x.kodea === k);
       return `<li><a href="#${slug(k)}"><span class="code">${esc(k)}</span>${esc(P.moduluak[k])}</a>
-        <ol>${ds.map(x => `<li><a href="#dok-${++n}">${esc(x.izenburua)}</a></li>`).join("")}</ol></li>`;
+        <ol>${ds.map(x => `<li data-atala="${esc(x.atala || "")}"><a href="#dok-${++n}">${pill(x.atala)}${esc(x.izenburua)}</a></li>`).join("")}</ol></li>`;
     }).join("")}</ol>`;
     layout.append(idx);
 
@@ -661,12 +672,13 @@ ${body}
         const c = el("article", "doc");
         c.id = `dok-${++n}`;
         c.dataset.k = k;
+        c.dataset.atala = x.atala || "";
         const izena = x.fitxategia.split("/").pop();
         const ext = izena.split(".").pop().toUpperCase();
         c.innerHTML = `
           <div class="doc-top">
             <span class="doc-ico ${ext === "DOCX" ? "w" : "o"}" aria-hidden="true">${esc(ext)}</span>
-            <div class="doc-txt"><h4>${esc(x.izenburua)}</h4><p>${esc(x.azalpena)}</p>
+            <div class="doc-txt"><h4>${pill(x.atala)}${esc(x.izenburua)}</h4><p>${esc(x.azalpena)}</p>
               <p class="doc-file">${esc(izena)}, ${x.kb} KB</p></div>
           </div>
           <div class="doc-act">
@@ -684,7 +696,17 @@ ${body}
     if (!DOCS.length) docBox.innerHTML = `<p class="empty big">Oraindik ez dago dokumenturik.</p>`;
 
     const show = k => {
-      kodeak.forEach(kk => { groups[slug(kk)].g.hidden = !!k && kk !== k; });
+      curK = k || "";
+      const ok = el => !atalaSel || el.dataset.atala === atalaSel;
+      main.querySelectorAll(".doc").forEach(c => { c.hidden = !ok(c); });
+      idx.querySelectorAll("li[data-atala]").forEach(li => { li.hidden = !ok(li); });
+      kodeak.forEach(kk => {
+        const g = groups[slug(kk)].g;
+        g.hidden = (!!k && kk !== k) || ![...g.querySelectorAll(".doc")].some(ok);
+        const ix = idx.querySelector(`a[href="#${slug(kk)}"]`);
+        if (ix) ix.parentElement.hidden = ![...g.querySelectorAll(".doc")].some(ok);
+      });
+      [...anav.querySelectorAll("button")].forEach(b => b.classList.toggle("on", b.dataset.a === atalaSel));
       layout.classList.toggle("one", !!k);
       [...nav.children].forEach(a => a.classList.toggle("on", a.dataset.k === (k || "")));
     };
@@ -699,6 +721,11 @@ ${body}
         if (card && scroll) card.scrollIntoView();
       }
     };
+    anav.addEventListener("click", e => {
+      const b = e.target.closest("button[data-a]");
+      if (!b) return;
+      atalaSel = b.dataset.a; show(curK);
+    });
     window.addEventListener("hashchange", () => route(true));
     route(true);
   }
