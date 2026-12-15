@@ -30,6 +30,14 @@ MODULUAK = {
 }
 ENPRESA = "Zubizarreta Gailetak"
 PROIEKTUA = "Erronka 2 — Egiturak indartzen (1. atala)"
+# 2. ataleko (2.2) dokumentuak: datu-taulan "(2. atala)" agertzen da (fitxategi-izena, luzapenik gabe)
+BIGARREN_ATALA = {"erronka2_web___Hedapen_segurua_ESJ_8", "Segurtasun-auditoria_DVBA_eta_vulnerable-django",
+                  "MSTG_Android_Kotlin_Pentesting", "Pasahitz_erasoa_eta_MITM", "Txosten_teknikoa_Zubizarreta_Gailetak",
+                  "Txosten_exekutiboa_Zubizarreta_Gailetak", "SENSEI_zaintza-katea", "SENSEI_analisia",
+                  "05_Delituen_prebentzio-eredua_Compliance_penala", "04_FacilitaRGPD"}
+def proiektua(path):
+    stem = os.path.splitext(os.path.basename(path))[0]
+    return PROIEKTUA.replace("(1. atala)", "(2. atala)") if stem in BIGARREN_ATALA else PROIEKTUA
 TALDEA = "Jehangir, Uday, Amaia, Ayub"
 
 # Diseinu zaharreko (beixa) koloreak -> diseinu bateratuko koloreak
@@ -207,7 +215,7 @@ def text_width(body):
         return 9638
 
 
-def transform(docxml, stylesxml, folder, add_footer=False):
+def transform(docxml, stylesxml, folder, add_footer=False, proiektu=PROIEKTUA):
     code, modname = MODULUAK[folder]
     family = family_of(docxml)
     if family == "beixa":
@@ -320,7 +328,7 @@ def transform(docxml, stylesxml, folder, add_footer=False):
             break
     ins = []
     if not has_meta:
-        ins.append(X(meta_xml([("Proiektua", PROIEKTUA), ("Enpresa", ENPRESA), ("Modulua", "%s — %s" % (code, modname)),
+        ins.append(X(meta_xml([("Proiektua", proiektu), ("Enpresa", ENPRESA), ("Modulua", "%s — %s" % (code, modname)),
                                ("Dokumentua", title), ("Taldea", TALDEA)], width)))
     toc_head = [X(SPACER), X(TOC_TITLE)]
     ins += toc_head + ["TOC"]
@@ -515,7 +523,7 @@ def process(path, folder):
             extra["[Content_Types].xml"] = ct.replace("</Types>",
                 '<Override PartName="/word/footer90.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>').encode("utf-8")
             extra["word/footer90.xml"] = FOOTER_XML.encode("utf-8")
-    root, toc_pos, entries, width, lv, styles = transform(docxml, stylesxml, folder, add_footer)
+    root, toc_pos, entries, width, lv, styles = transform(docxml, stylesxml, folder, add_footer, proiektua(path))
     repl = dict(extra)
     repl["word/styles.xml"] = styles
     for nm in names:
