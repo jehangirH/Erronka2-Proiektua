@@ -172,8 +172,9 @@ def main():
         p = os.path.join(base, f)
         if not os.path.isfile(p) or not f.lower().endswith((".docx", ".ctb")):
             continue
-        if f in ANTOLAKETA:
-            d, new = ANTOLAKETA[f]
+        key = f.replace(" ", "_")  # GitHub-en web bidez igotakoek zuriuneak izan ditzakete
+        if key in ANTOLAKETA:
+            d, new = ANTOLAKETA[key]
             os.makedirs(os.path.join(base, d), exist_ok=True)
             shutil.move(p, os.path.join(base, d, new)); print("ANTOLATUTA", f, "->", d + "/" + new)
         else:
