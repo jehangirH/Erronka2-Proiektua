@@ -78,7 +78,9 @@ def walk(nid, lvl):
 for _, top in kids.get(0, []):
     walk(top, 1)
 
-datuak = [("Proiektua", "Erronka 2 — Egiturak indartzen"), ("Enpresa", "Zubizarreta Gailetak"),
+BIGARREN_ATALA = {"SENSEI_analisia"}  # 2. ataleko (2.2) koadernoak
+atala = "2. atala" if os.path.splitext(os.path.basename(src))[0] in BIGARREN_ATALA else "1. atala"
+datuak = [("Proiektua", "Erronka 2 — Egiturak indartzen (%s)" % atala), ("Enpresa", "Zubizarreta Gailetak"),
           ("Modulua", "%s — %s" % (folder.replace("-", "/"), modulua)), ("Dokumentua", izenburua),
           ("Taldea", "Jehangir, Uday, Amaia, Ayub"), ("Iturria", "CherryTree koadernoa (%s)" % os.path.basename(src))]
 azala = """<div class="banda"><p class="eyebrow">ZUBIZARRETA GAILETAK · ERRONKA 2 · %s</p><h1>%s</h1>
