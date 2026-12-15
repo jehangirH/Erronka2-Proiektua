@@ -1,6 +1,9 @@
 name: Dokumentuak argitaratu
 
 # 1) Zubizarreta_Gailetak_dokumentuak*.zip bat igotzen bada, deskonprimitu eta irakasgaika antolatzen du.
+#    docs/dokumentuak/ karpetara zuzenean igotako fitxategiak ere irakasgaika antolatzen ditu, eta dokumentu batzuen
+#    izenburuak zuzentzen ditu aurkibidea zuzena izan dadin (.github/scripts/aurre_zuzenketak.py).
+#    .github/berreskuratu.txt badago ("<commit> <bidea>" lerroak), fitxategi horiek historiatik berreskuratzen ditu (behin).
 # 2) docs/dokumentuak/ karpetako .docx guztiei diseinu bateratua eta aurkibidea ematen die
 #    (.github/scripts/dokumentuak_diseinua.py).
 # 3) .docx eta .ctb guztiak PDF bihurtu eta jatorrizkoak kentzen ditu, webgunean PDFak bakarrik
@@ -16,7 +19,13 @@ on:
       - 'docs/dokumentuak/**/*.docx'
       - 'docs/dokumentuak/**/*.ctb'
       - '.github/workflows/dokumentuak.yml'
+      - '.github/scripts/aurre_zuzenketak.py'
+      - '.github/berreskuratu.txt'
   workflow_dispatch:
+
+concurrency:
+  group: dokumentuak
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -27,6 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # beti azken bertsioa (aurreko exekuzioek igotakoa barne)
+          fetch-depth: 0
+      - name: Fitxategiak historiatik berreskuratu (berreskuratu.txt badago)
+        run: |
+          set -euo pipefail
+          f=.github/berreskuratu.txt
+          if [ ! -f "$f" ]; then echo "Ez dago ezer berreskuratzeko"; exit 0; fi
+          while read -r c p; do
+            [ -z "$c" ] && continue
+            mkdir -p "$(dirname "$p")"; git show "$c:$p" > "$p"; echo "BERRESKURATUTA $p"
+          done < "$f"
+          git rm -q "$f"
       - name: Zip-a deskonprimitu eta irakasgaika antolatu (badago)
         run: |
           set -euo pipefail
@@ -55,6 +77,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libreoffice-writer poppler-utils fonts-crosextra-carlito fonts-crosextra-caladea python3-lxml
+      - name: Igotakoak antolatu eta izenburuak zuzendu
+        run: /usr/bin/python3 .github/scripts/aurre_zuzenketak.py docs/dokumentuak
       - name: Diseinu bateratua eta aurkibidea
         run: |
           shopt -s globstar nullglob
@@ -70,7 +94,8 @@ jobs:
           git add -A docs/dokumentuak docs/data.js
           if git diff --cached --quiet; then echo "Aldaketarik ez"; exit 0; fi
           git commit -m "Dokumentuak: diseinu bateratua, aurkibidea eta PDF bihurketa"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: GitHub Pages berriro eraiki
         env:
           GH_TOKEN: ${{ github.token }}
