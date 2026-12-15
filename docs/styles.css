@@ -388,6 +388,15 @@ code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var
 .doc-toc summary { cursor: pointer; padding: 6px 0; color: var(--karamelua); font-weight: 700; }
 .doc-toc ul { margin: 6px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--urrea); list-style: none; color: var(--kakaoa); }
 .doc-toc li { padding: 2px 0; }
+.doc-atala { display: inline-block; vertical-align: 2px; margin-right: 8px; padding: 3px 7px; border-radius: 999px; font: 700 11.5px/1 var(--sans); background: var(--urrea-soft); color: var(--karamelua); border: 1px solid var(--urrea); }
+.doc-index .doc-atala { padding: 2px 5px; font-size: 10.5px; margin-right: 6px; }
+.doc-atalak { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 18px; }
+.doc-atalak .lbl { font-weight: 700; color: var(--muted); font-size: 14px; margin-right: 2px; }
+.doc-atalak button { font: 700 14px var(--sans); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--lerroa); background: var(--papera); color: var(--kakaoa); cursor: pointer; }
+.doc-atalak button span { font-weight: 400; color: var(--muted); margin-left: 3px; }
+.doc-atalak button.on { background: var(--karamelua); border-color: var(--karamelua); color: var(--papera); }
+.doc-atalak button.on span { color: var(--gaileta); }
+.doc[hidden], .doc-group[hidden], .doc-index li[hidden] { display: none; }
 
 /* ---------- Oharrak ---------- */
 .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
