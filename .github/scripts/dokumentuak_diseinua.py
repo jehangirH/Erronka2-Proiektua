@@ -42,6 +42,12 @@ KOLOREAK = {
 URDIN_FILL = {"10273C": "392820", "123151": "2A1C15", "EDF3F5": "F5EFE6", "F2F6FA": "FAF6F0"}
 URDIN_COLOR = {"253345": "2A1C15", "13334A": "2A1C15", "10273C": "2A1C15", "00717B": "C8803E",
                "546776": "8C7767", "123151": "2A1C15"}
+# Paletatik hurbil dauden beste tonu batzuk -> diseinu bateratuko koloreak (dokumentu guztietan)
+HURBILAK = {"3F2B20": "392820", "F4EEE5": "F5EFE6", "F3EEE7": "F5EFE6", "F4F6F8": "F5EFE6", "FAF8F5": "FAF6F0",
+            "30251D": "2A1C15", "2B2B2B": "2A1C15", "594638": "5A3A28", "2E3A44": "392820", "875D35": "C8803E"}
+# Letra-tipo monoespazioak bere horretan uzten dira; gainerakoak Calibri
+MONO = ("consolas", "courier", "mono", "cascadia", "menlo", "lucida console", "source code", "fira code", "jetbrains",
+        "symbol", "wingdings", "webdings", "segoe ui emoji", "segoe ui symbol")
 HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
               '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p/></w:hdr>')
 
@@ -82,7 +88,7 @@ def is_empty_p(el):
 def banner_xml(eyebrow, title, subtitle, width):
     def para(txt, color, sz, bold, after):
         b = "<w:b/><w:bCs/>" if bold else ""
-        return ('<w:p><w:pPr><w:spacing w:after="%d" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr>'
+        return ('<w:p><w:pPr><w:spacing w:after="%d" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr><w:r><w:rPr>'
                 '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>%s<w:color w:val="%s"/>'
                 '<w:sz w:val="%d"/><w:szCs w:val="%d"/></w:rPr><w:t xml:space="preserve">%s</w:t></w:r></w:p>') % (after, b, color, sz, sz, esc(txt))
     ps = para(eyebrow, "C8803E", 17, True, 80) + para(title, "F5EFE6", 44, True, 80 if subtitle else 0)
@@ -168,6 +174,24 @@ def sentence_case(t):
     return pre + rest[:1].upper() + rest[1:].lower()
 
 
+def unify(xml):
+    """Paletatik hurbileko koloreak berdindu."""
+    for a, b in HURBILAK.items():
+        xml = re.sub(r'(w:(?:fill|color|val)=")%s(")' % a, r"\g<1>%s\2" % b, xml, flags=re.I)
+    return xml
+
+
+def fonts_calibri(root):
+    """rFonts guztiak Calibri (monoespazioak izan ezik); gaiaren letra-tipoen erreferentziak kendu."""
+    for rf in root.iter(w("rFonts")):
+        if any(k in (rf.get(w(a)) or "").lower() for a in ("ascii", "hAnsi") for k in MONO):
+            continue
+        for a in ("asciiTheme", "hAnsiTheme", "cstheme", "eastAsiaTheme"):
+            rf.attrib.pop(w(a), None)
+        for a in ("ascii", "hAnsi", "cs"):
+            rf.set(w(a), "Calibri")
+
+
 def recolor(xml):
     for a, b in KOLOREAK.items():
         xml = re.sub(r'(w:(?:fill|color|val)=")%s(")' % a, r"\g<1>%s\2" % b, xml, flags=re.I)
@@ -183,16 +207,27 @@ def text_width(body):
         return 9638
 
 
-def transform(docxml, stylesxml, folder):
+def transform(docxml, stylesxml, folder, add_footer=False):
     code, modname = MODULUAK[folder]
     family = family_of(docxml)
     if family == "beixa":
         docxml = recolor(docxml); stylesxml = recolor(stylesxml)
     elif family == "urdina":
         docxml = recolor_urdin(docxml); stylesxml = recolor_urdin(stylesxml)
+    docxml = unify(docxml); stylesxml = unify(stylesxml)
     root = etree.fromstring(docxml.encode("utf-8"))
+    fonts_calibri(root)
     body = root.find(w("body"))
+    if add_footer:  # oin-oharrik ez duten dokumentuei oin-ohar bateratua
+        for sp in root.iter(w("sectPr")):
+            fr = etree.Element(w("footerReference")); fr.set(w("type"), "default"); fr.set("{%s}id" % R, "rIdZgOina")
+            sp.insert(0, fr)
     width = text_width(body)
+    # Heading1 ez badago (Heading2 da goiko maila), mailak igo
+    pst = [ps for ps in body.iter(w("pStyle")) if re.match(r"Heading\d$", ps.get(w("val")) or "")]
+    if pst and not any(ps.get(w("val")) == "Heading1" for ps in pst):
+        for ps in pst:
+            ps.set(w("val"), "Heading%d" % max(1, int(ps.get(w("val"))[-1]) - 1))
     while len(body) and is_empty_p(body[0]):
         body.remove(body[0])
     kids = list(body)
@@ -207,6 +242,12 @@ def transform(docxml, stylesxml, folder):
         for el in kids:
             if el.tag == w("tbl"):
                 break
+            st0 = el.find("./w:pPr/w:pStyle", NS) if el.tag == w("p") else None
+            if st0 is not None and re.match(r"Heading\d$", st0.get(w("val")) or ""):
+                break  # azala ez da lehen izenburutik aurrera iristen
+            if el.findall(".//" + w("drawing")) or el.findall(".//" + w("pict")) or el.findall(".//" + w("sectPr")) \
+                    or any(b.get(w("type")) == "page" for b in el.iter(w("br"))):
+                break  # irudi edo orri-jauzi batekin azala amaitzen da
             cover.append(el)
         texts = [text_of(p).strip() for p in cover]
         texts = [t for t in texts if t and norm(t) != norm(ENPRESA)]
@@ -214,6 +255,8 @@ def transform(docxml, stylesxml, folder):
             body.remove(el)
         first = etree.Element(w("p")); body.insert(0, first)
     texts = [t for t in texts if t and t.replace("●", "").strip()]
+    if "Datua" in texts:  # azaleko taulak datu-taula ere badu: bandako testuak bakarrik
+        texts = texts[:texts.index("Datua")]
     eyebrow_old = texts[0] if texts and texts[0] == texts[0].upper() else None
     rest = texts[1:] if eyebrow_old else texts
     title = rest[0] if rest else "Dokumentua"
@@ -242,7 +285,14 @@ def transform(docxml, stylesxml, folder):
         el = nxt()
         if el is None: break
         if el.tag == w("p") and text_of(el).strip() == "Aurkibidea":
-            body.remove(el); continue
+            # aurreko aurkibide estatikoa: izenburua eta hurrengo zerrenda (lehen izenburura arte)
+            nx = el.getnext(); body.remove(el)
+            while nx is not None and nx.tag == w("p") and nx.find(".//" + w("sectPr")) is None:
+                s2 = nx.find("./w:pPr/w:pStyle", NS)
+                if s2 is not None and (s2.get(w("val")) or "").startswith("Heading"):
+                    break
+                nn = nx.getnext(); body.remove(nx); nx = nn
+            continue
         if el.tag == w("sdt") and (el.find(".//" + w("docPartGallery")) is not None or "Aurkibidea" in etree.tostring(el, encoding="unicode")[:600]):
             body.remove(el); continue
         if is_empty_p(el):
@@ -272,12 +322,38 @@ def transform(docxml, stylesxml, folder):
     if not has_meta:
         ins.append(X(meta_xml([("Proiektua", PROIEKTUA), ("Enpresa", ENPRESA), ("Modulua", "%s — %s" % (code, modname)),
                                ("Dokumentua", title), ("Taldea", TALDEA)], width)))
-    ins += [X(SPACER), X(TOC_TITLE), "TOC"]
+    toc_head = [X(SPACER), X(TOC_TITLE)]
+    ins += toc_head + ["TOC"]
     pos = idx
     for e in ins:
         if e == "TOC":
             toc_pos = pos; continue
         body.insert(pos, e); pos += 1
+    # Azalean sarrera-edukirik badago (taulak, oharrak...), aurkibidea lehen izenburuaren aurrera eraman
+    kids2 = list(body)
+    h1 = next((i for i, el in enumerate(kids2) if el.tag == w("p") and el.find("./w:pPr/w:pStyle", NS) is not None
+               and el.find("./w:pPr/w:pStyle", NS).get(w("val")) == "Heading1"), None)
+    def breaks(el):
+        return el.findall(".//" + w("sectPr")) or el.findall(".//" + w("pageBreakBefore")) or \
+            any(b.get(w("type")) == "page" for b in el.iter(w("br")))
+    if h1 is not None:  # lehen izenburuaren aurreko orri-jauzi hutsak kendu (izenburuak berak jauzia du)
+        prev = kids2[h1].getprevious()
+        while prev is not None and list(body).index(prev) >= toc_pos and is_empty_p(prev) and breaks(prev):
+            pp = prev.getprevious(); body.remove(prev); prev = pp
+        kids2 = list(body)
+        h1 = next(i for i, el in enumerate(kids2) if el.tag == w("p") and el.find("./w:pPr/w:pStyle", NS) is not None
+                  and el.find("./w:pPr/w:pStyle", NS).get(w("val")) == "Heading1")
+    intro = kids2[toc_pos:h1] if h1 is not None else []
+    marks = (w("bookmarkStart"), w("bookmarkEnd"))
+    if h1 is not None and any(not is_empty_p(el) and el.tag not in marks for el in intro) and not any(breaks(el) for el in intro):
+        for el in toc_head:
+            body.remove(el)
+        h1el = kids2[h1]
+        # aurkibidea orri berri batean (sarrera-edukiaren ondoren), zatitu gabe
+        title = toc_head[1]
+        title.find(w("pPr")).insert(1, etree.Element(w("pageBreakBefore")))  # keepNext-en ondoren
+        h1el.addprevious(title)
+        toc_pos = list(body).index(h1el)
 
     # 3) Izenburuak garbitu eta markatu
     entries = []; n = 0; first_h1 = True
@@ -329,14 +405,21 @@ def transform(docxml, stylesxml, folder):
             p.insert(list(p).index(ppr) + 1, bs); p.append(be)
             entries.append([lvl, txt, bm, "0"])
 
-    # Sarrera gehiegi badaude, 1. maila bakarrik
+    # Sarrera gehiegi badaude (80tik gora), 1. maila bakarrik
     toc_lv = 2
-    if len(entries) > 60:
+    if len(entries) > 80:
         entries = [e for e in entries if e[0] == 1]
         toc_lv = 1
 
     # 4) Estiloak
     sroot = etree.fromstring(stylesxml.encode("utf-8"))
+    fonts_calibri(sroot)
+    rpd = sroot.find("./w:docDefaults/w:rPrDefault/w:rPr", NS)
+    if rpd is not None and rpd.find(w("rFonts")) is None:
+        rf = etree.SubElement(rpd, w("rFonts"))
+        for a in ("ascii", "hAnsi", "cs"):
+            rf.set(w(a), "Calibri")
+        rpd.remove(rf); rpd.insert(0, rf)
     for sid, sx in ESTILOAK.items():
         new = X(sx % W)
         old = sroot.find("./w:style[@w:styleId='%s']" % sid, NS)
@@ -364,6 +447,10 @@ def write_docx(src, dst, repl):
             if data is None:
                 data = zi.read(it.filename)
             zo.writestr(it.filename, data)
+        have = set(zi.namelist())
+        for nm, data in repl.items():
+            if nm not in have:
+                zo.writestr(nm, data)
     os.replace(tmp, dst)
 
 
@@ -408,17 +495,27 @@ def process(path, folder):
         docxml = z.read("word/document.xml").decode("utf-8")
         stylesxml = z.read("word/styles.xml").decode("utf-8")
         extra = {}
+        for nm in names:  # goiburu guztiak hutsik: oin-oharra bakarrik
+            if re.match(r"word/header\d*\.xml$", nm):
+                extra[nm] = HEADER_XML.encode("utf-8")
         if family_of(docxml) == "urdina":
             for nm in names:
-                if re.match(r"word/header\d*\.xml$", nm):
-                    extra[nm] = HEADER_XML.encode("utf-8")
-                elif nm == "word/numbering.xml":
+                if nm == "word/numbering.xml":
                     extra[nm] = recolor_urdin(z.read(nm).decode("utf-8")).encode("utf-8")
         if "F0D6A5" in docxml.upper()[:20000]:
             for nm in names:
                 if nm in ("word/numbering.xml",) or re.match(r"word/(header|footnotes|endnotes)\d*\.xml$", nm):
                     extra[nm] = recolor(z.read(nm).decode("utf-8")).encode("utf-8")
-    root, toc_pos, entries, width, lv, styles = transform(docxml, stylesxml, folder)
+        add_footer = not any(re.match(r"word/footer[^/]*\.xml$", nm) for nm in names)
+        if add_footer:
+            rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
+            extra["word/_rels/document.xml.rels"] = rels.replace("</Relationships>",
+                '<Relationship Id="rIdZgOina" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer90.xml"/></Relationships>').encode("utf-8")
+            ct = z.read("[Content_Types].xml").decode("utf-8")
+            extra["[Content_Types].xml"] = ct.replace("</Types>",
+                '<Override PartName="/word/footer90.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>').encode("utf-8")
+            extra["word/footer90.xml"] = FOOTER_XML.encode("utf-8")
+    root, toc_pos, entries, width, lv, styles = transform(docxml, stylesxml, folder, add_footer)
     repl = dict(extra)
     repl["word/styles.xml"] = styles
     for nm in names:
